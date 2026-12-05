@@ -1,0 +1,21 @@
+# White Circle reward term that `halo run score-offline-grpo` reads to price LabelGuard rollouts before offline GRPO.
+# The scorer reads only `rewards:`; the training recipe (offline_grpo_gemma4.yaml) declares no such key.
+#
+# 1. Create the checklist's four policies (competition/whitecircle_policies.json) in the environment; the tool prints
+#    the policy ids of the checklist items:
+#      WHITECIRCLE_API_KEY=wc-... halo run create-whitecircle-policies \
+#          --environment-id "$WHITECIRCLE_ENVIRONMENT_ID" --policies competition/whitecircle_policies.json
+# 2. Halo does not expand environment variables in a config: substitute the environment id first, and paste the
+#    printed `checklist: [...]` line under the term. Without it the term scores 1 unless any policy flags, else 0.
+#      envsubst < competition/configs/whitecircle_scorer.yaml > /tmp/whitecircle_scorer.yaml
+#      WHITECIRCLE_API_KEY=wc-... halo run score-offline-grpo /tmp/whitecircle_scorer.yaml \
+#          --input rollouts.jsonl --output scored.jsonl
+rewards:
+  - source: whitecircle
+    name: labelguard_trace
+    view: full
+    weight: 0.25
+    on_error: invalid
+    max_concurrency: 1
+    environment_id: "${WHITECIRCLE_ENVIRONMENT_ID}"
+    region: us

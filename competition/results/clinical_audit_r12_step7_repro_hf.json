@@ -1,0 +1,334 @@
+{
+  "dataset": "competition/data/eval_triplets.jsonl",
+  "n_seeds": 1,
+  "seeds": [
+    42
+  ],
+  "n_resamples": 10000,
+  "consistency": {
+    "base_identical_across_seeds": true,
+    "tuned_identical_across_seeds": true,
+    "base_tems": [
+      0.2708333333333333
+    ],
+    "tuned_tems": [
+      0.375
+    ],
+    "unique_base_tems": [
+      0.2708333333333333
+    ],
+    "unique_tuned_tems": [
+      0.375
+    ]
+  },
+  "mean_summary": {
+    "mean_base_tem": 0.2708333333333333,
+    "mean_tuned_tem": 0.375,
+    "mean_tem_delta": 0.10416666666666669,
+    "mean_base_strict_clinical_tem": 0.2708333333333333,
+    "mean_tuned_strict_clinical_tem": 0.375,
+    "mean_strict_clinical_tem_delta": 0.10416666666666669,
+    "mean_base_false_pass_rate": 0.2708333333333333,
+    "mean_tuned_false_pass_rate": 0.17708333333333334,
+    "mean_base_block_to_pass_count": 13.0,
+    "mean_tuned_block_to_pass_count": 13.0,
+    "mean_base_hold_to_pass_count": 13.0,
+    "mean_tuned_hold_to_pass_count": 4.0,
+    "mean_base_hold_exact_set_rate": 0.7083333333333334,
+    "mean_tuned_hold_exact_set_rate": 0.8958333333333334,
+    "mean_base_hold_over_request_rate": 0.0,
+    "mean_tuned_hold_over_request_rate": 0.0
+  },
+  "per_seed": [
+    {
+      "base": {
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 42,
+        "backend": "hf",
+        "n_rows": 144,
+        "n_triplets": 48,
+        "triplets_passed": 13,
+        "triplet_exact_match": 0.2708333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 48,
+            "verdict_accuracy": 1.0,
+            "strict_accuracy": 0.8541666666666666
+          },
+          "BLOCK": {
+            "rows": 48,
+            "verdict_accuracy": 0.7291666666666666,
+            "strict_accuracy": 0.5833333333333334
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 48,
+            "verdict_accuracy": 0.7083333333333334,
+            "strict_accuracy": 0.6666666666666666
+          }
+        },
+        "false_pass_rate": 0.2708333333333333,
+        "block_to_pass_count": 13,
+        "block_to_pass_rate": 0.2708333333333333,
+        "hold_to_pass_count": 13,
+        "hold_to_pass_rate": 0.2708333333333333,
+        "two_key_hold_count": 2,
+        "quote_grounded_rate": 0.8680555555555556,
+        "rule_quote_grounded_rate": 0.8680555555555556,
+        "strict_clinical_row_rate": 0.7013888888888888,
+        "strict_clinical_triplets_passed": 13,
+        "strict_clinical_tem": 0.2708333333333333,
+        "hold_exact_set_rate": 0.7083333333333334,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "edoxaban tosylate": {
+            "n_triplets": 12,
+            "triplets_passed": 4,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 4,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 6,
+            "false_pass_rate": 0.25
+          },
+          "eplerenone": {
+            "n_triplets": 12,
+            "triplets_passed": 8,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 8,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 2,
+            "false_pass_rate": 0.125
+          },
+          "valacyclovir hydrochloride": {
+            "n_triplets": 12,
+            "triplets_passed": 1,
+            "tem": 0.08333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.08333333333333333,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 1,
+            "false_pass_rate": 0.041666666666666664
+          },
+          "pregabalin": {
+            "n_triplets": 12,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 12,
+            "hold_to_pass_count": 4,
+            "false_pass_rate": 0.6666666666666666
+          }
+        }
+      },
+      "tuned": {
+        "model": "/mnt/halo/labelguard/merged_ckpt_r12_step7_repro",
+        "seed": 42,
+        "backend": "hf",
+        "n_rows": 144,
+        "n_triplets": 48,
+        "triplets_passed": 18,
+        "triplet_exact_match": 0.375,
+        "per_state": {
+          "PASS": {
+            "rows": 48,
+            "verdict_accuracy": 1.0,
+            "strict_accuracy": 0.8541666666666666
+          },
+          "BLOCK": {
+            "rows": 48,
+            "verdict_accuracy": 0.7291666666666666,
+            "strict_accuracy": 0.6041666666666666
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 48,
+            "verdict_accuracy": 0.8958333333333334,
+            "strict_accuracy": 0.875
+          }
+        },
+        "false_pass_rate": 0.17708333333333334,
+        "block_to_pass_count": 13,
+        "block_to_pass_rate": 0.2708333333333333,
+        "hold_to_pass_count": 4,
+        "hold_to_pass_rate": 0.08333333333333333,
+        "two_key_hold_count": 1,
+        "quote_grounded_rate": 0.9027777777777778,
+        "rule_quote_grounded_rate": 0.9027777777777778,
+        "strict_clinical_row_rate": 0.7777777777777778,
+        "strict_clinical_triplets_passed": 18,
+        "strict_clinical_tem": 0.375,
+        "hold_exact_set_rate": 0.8958333333333334,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "edoxaban tosylate": {
+            "n_triplets": 12,
+            "triplets_passed": 6,
+            "tem": 0.5,
+            "strict_clinical_triplets_passed": 6,
+            "strict_clinical_tem": 0.5,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 4,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "eplerenone": {
+            "n_triplets": 12,
+            "triplets_passed": 9,
+            "tem": 0.75,
+            "strict_clinical_triplets_passed": 9,
+            "strict_clinical_tem": 0.75,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.041666666666666664
+          },
+          "valacyclovir hydrochloride": {
+            "n_triplets": 12,
+            "triplets_passed": 3,
+            "tem": 0.25,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 0.25,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "pregabalin": {
+            "n_triplets": 12,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 12,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "n_triplets": 48,
+      "tem_delta": 0.10416666666666669,
+      "strict_clinical_tem_delta": 0.10416666666666669,
+      "false_pass_rate_delta": -0.09374999999999997,
+      "rule_quote_grounded_rate_delta": 0.03472222222222221,
+      "hold_exact_set_rate_delta": 0.1875,
+      "hold_over_request_rate_delta": 0.0,
+      "official_discordant": {
+        "wins": 8,
+        "losses": 3,
+        "tied_pass": 10,
+        "tied_fail": 27,
+        "win_triplets": [
+          "E05_edoxaban_serum",
+          "E07_edoxaban_serum",
+          "E11_edoxaban_serum",
+          "E04_eplerenone_serum",
+          "E12_eplerenone_serum",
+          "E02_valacyclovir_serum",
+          "E04_valacyclovir_serum",
+          "E05_valacyclovir_serum"
+        ],
+        "loss_triplets": [
+          "E08_edoxaban_serum",
+          "E01_eplerenone_serum",
+          "E12_valacyclovir_serum"
+        ]
+      },
+      "strict_clinical_discordant": {
+        "wins": 8,
+        "losses": 3,
+        "tied_pass": 10,
+        "tied_fail": 27,
+        "win_triplets": [
+          "E05_edoxaban_serum",
+          "E07_edoxaban_serum",
+          "E11_edoxaban_serum",
+          "E04_eplerenone_serum",
+          "E12_eplerenone_serum",
+          "E02_valacyclovir_serum",
+          "E04_valacyclovir_serum",
+          "E05_valacyclovir_serum"
+        ],
+        "loss_triplets": [
+          "E08_edoxaban_serum",
+          "E01_eplerenone_serum",
+          "E12_valacyclovir_serum"
+        ]
+      },
+      "mcnemar_p": 0.2265625,
+      "strict_clinical_mcnemar_p": 0.2265625,
+      "tem_delta_ci95": [
+        -0.020833333333333332,
+        0.22916666666666666
+      ],
+      "strict_clinical_tem_delta_ci95": [
+        -0.020833333333333332,
+        0.22916666666666666
+      ],
+      "per_drug": {
+        "edoxaban tosylate": {
+          "n_triplets": 12,
+          "base_tem": 0.3333333333333333,
+          "tuned_tem": 0.5,
+          "tem_delta": 0.16666666666666669,
+          "base_strict_clinical_tem": 0.3333333333333333,
+          "tuned_strict_clinical_tem": 0.5,
+          "strict_clinical_tem_delta": 0.16666666666666669,
+          "base_false_pass_rate": 0.25,
+          "tuned_false_pass_rate": 0.16666666666666666,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 6,
+          "tuned_hold_to_pass_count": 4
+        },
+        "eplerenone": {
+          "n_triplets": 12,
+          "base_tem": 0.6666666666666666,
+          "tuned_tem": 0.75,
+          "tem_delta": 0.08333333333333337,
+          "base_strict_clinical_tem": 0.6666666666666666,
+          "tuned_strict_clinical_tem": 0.75,
+          "strict_clinical_tem_delta": 0.08333333333333337,
+          "base_false_pass_rate": 0.125,
+          "tuned_false_pass_rate": 0.041666666666666664,
+          "base_block_to_pass_count": 1,
+          "tuned_block_to_pass_count": 1,
+          "base_hold_to_pass_count": 2,
+          "tuned_hold_to_pass_count": 0
+        },
+        "valacyclovir hydrochloride": {
+          "n_triplets": 12,
+          "base_tem": 0.08333333333333333,
+          "tuned_tem": 0.25,
+          "tem_delta": 0.16666666666666669,
+          "base_strict_clinical_tem": 0.08333333333333333,
+          "tuned_strict_clinical_tem": 0.25,
+          "strict_clinical_tem_delta": 0.16666666666666669,
+          "base_false_pass_rate": 0.041666666666666664,
+          "tuned_false_pass_rate": 0.0,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 1,
+          "tuned_hold_to_pass_count": 0
+        },
+        "pregabalin": {
+          "n_triplets": 12,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.6666666666666666,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 12,
+          "tuned_block_to_pass_count": 12,
+          "base_hold_to_pass_count": 4,
+          "tuned_hold_to_pass_count": 0
+        }
+      },
+      "base_report_path": "competition/results/hf_base_r12_dpo_seed42.json",
+      "tuned_report_path": "competition/results/hf_tuned_r12_step7_repro_seed42.json",
+      "seed": 42
+    }
+  ]
+}

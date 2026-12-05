@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-04T13:18:09.841202+00:00",
+  "input_context": {
+    "heldout_eval_mean": {
+      "mean_base_tem": 0.2708333333333333,
+      "mean_tuned_tem": 0.3333333333333333,
+      "mean_tem_delta": 0.0625,
+      "mean_base_strict_clinical_tem": 0.2708333333333333,
+      "mean_tuned_strict_clinical_tem": 0.3333333333333333,
+      "mean_strict_clinical_tem_delta": 0.0625,
+      "mean_base_false_pass_rate": 0.2708333333333333,
+      "mean_tuned_false_pass_rate": 0.17708333333333334,
+      "mean_base_block_to_pass_count": 13.0,
+      "mean_tuned_block_to_pass_count": 12.0,
+      "mean_base_hold_to_pass_count": 13.0,
+      "mean_tuned_hold_to_pass_count": 5.0,
+      "mean_base_hold_exact_set_rate": 0.7083333333333334,
+      "mean_tuned_hold_exact_set_rate": 0.8958333333333334,
+      "mean_base_hold_over_request_rate": 0.0,
+      "mean_tuned_hold_over_request_rate": 0.0
+    },
+    "blind_eval_mean": {
+      "mean_base_tem": 0.3333333333333333,
+      "mean_tuned_tem": 0.3333333333333333,
+      "mean_tem_delta": 0.0,
+      "mean_base_strict_clinical_tem": 0.3333333333333333,
+      "mean_tuned_strict_clinical_tem": 0.3333333333333333,
+      "mean_strict_clinical_tem_delta": 0.0,
+      "mean_base_false_pass_rate": 0.3055555555555556,
+      "mean_tuned_false_pass_rate": 0.3333333333333333,
+      "mean_base_block_to_pass_count": 1.0,
+      "mean_tuned_block_to_pass_count": 1.0,
+      "mean_base_hold_to_pass_count": 10.0,
+      "mean_tuned_hold_to_pass_count": 11.0,
+      "mean_base_hold_exact_set_rate": 0.4444444444444444,
+      "mean_tuned_hold_exact_set_rate": 0.3888888888888889,
+      "mean_base_hold_over_request_rate": 0.0,
+      "mean_tuned_hold_over_request_rate": 0.0
+    },
+    "known_failure_modes": [
+      "Held-out eval (--backend hf): pregabalin Table 2 dose-column BLOCK remains 0/12 (12/12 BLOCK->PASS in both Base and r12_dpo).",
+      "Blind 6-drug eval (--backend hf): strict row accuracy improves 72.22%->77.78% and strict BLOCK 77.78%->94.44%, but TEM ties 33.33% (6/18), HOLD exact-set drops 44.44%->38.89%, fondaparinux drops 0.667->0.333, and non-renal HOLDs (dronedarone QTc, spironolactone K, prasugrel active_bleeding) score 0/9."
+    ]
+  },
+  "audits": {
+    "openai": {
+      "provider": "OpenAI",
+      "model": "gpt-4o-mini",
+      "usage": {
+        "prompt_tokens": 833,
+        "completion_tokens": 473,
+        "total_tokens": 1306,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "analysis": "### Diagnosis of Failure Modes\n\n1. **Failure of Table 2 Dose-Column BLOCKs**:\n   - **Root Cause**: The persistent failure of the pregabalin Table 2 dose-column BLOCKs (0/12) indicates a potential issue with the model's ability to generalize from training data to this specific structure. This could stem from insufficient representation of similar dose-column formats in the training dataset, leading to a lack of learned patterns necessary for accurate predictions.\n   - **Recommendation**: To address this, augment the training dataset with more examples of dose-column structures, particularly those resembling Table 2. Additionally, consider implementing targeted fine-tuning on this specific format to enhance the model's recognition capabilities.\n\n2. **Failure of Non-Renal HOLDs to Transfer Out-of-Distribution**:\n   - **Root Cause**: The non-renal HOLDs (QTc, potassium, active bleeding) scoring 0/9 suggests that the model struggles with out-of-distribution data, likely due to a lack of diversity in the training examples for these specific conditions. The model may not have encountered sufficient variations or contextual cues during training that would allow it to generalize effectively to unseen data.\n   - **Recommendation**: Introduce a more diverse set of training examples that include various scenarios and patient profiles related to QTc, potassium levels, and active bleeding. Additionally, consider using domain-specific data augmentation techniques to simulate out-of-distribution scenarios during training.\n\n3. **Concrete Data/Training/Eval Fixes**:\n   - **Data Augmentation**: Increase the diversity of the training dataset by including more examples of both dose-columns and non-renal HOLDs. This could involve synthesizing new data points or using existing data with variations in context.\n   - **Targeted Fine-Tuning**: Implement a focused fine-tuning phase specifically for the problematic areas (dose-columns and non-renal HOLDs) using a smaller, curated dataset that emphasizes these features.\n   - **Evaluation Metrics**: Enhance evaluation metrics to include more granular insights into specific failure modes, allowing for better tracking of improvements in targeted areas during subsequent training rounds.\n\nBy addressing these areas, the model can improve its performance on both the Table 2 dose-column BLOCKs and the non-renal HOLDs, leading to better generalization and accuracy in clinical settings."
+    },
+    "meta": {
+      "provider": "Meta",
+      "model": "muse-spark-1.3",
+      "usage": {
+        "completion_tokens": 2500,
+        "prompt_tokens": 846,
+        "total_tokens": 3346,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1782
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 753
+        }
+      },
+      "analysis": "Independent Audit - LabelGuard / Gemma-4-26B-A4B-it + r12_DPO\n\nSample is tiny, do not overclaim. Held-out: n~48 implied, Blind: 18 rows / 6 drugs. All deltas are within noise.\n\nWhat transferred, what did not:\n* Held-out: TEM +6.25pp [0.271->0.333], false-pass -9.4pp [0.271->0.177], HOLD->PASS 13->5, HOLD exact-set 70.8%->89.6%. BLOCK->PASS essentially unchanged 13->12.\n* Blind OOD: TEM tie 33.33% 6/18, strict BLOCK 77.78%->94.44% but HOLD exact-set 44.44%->38.89% regresses, HOLD->PASS 10->11, false-pass 30.6%->33.3% regresses. Strict row accuracy gain is offset by HOLD failures.\n\n### 1. Table 2 dose-column BLOCK failure: 0/12 pregabalin, identical in Base and DPO\n\nThis is a systematic representation / policy failure, not a sampling error:\n\n* Base already 12/12 BLOCK->PASS, DPO changes 0/12. DPO did not see, or did not penalize, this pattern. KL to base preserved the error.\n* Pattern: decision requires gating on dose-cell in Table 2, not just drug + CrCl bin header. Model defaults to PASS when indication/renal bin matches, ignoring dose-column constraint.\n* Held-out BLOCK->PASS 13->12 confirms: DPO improved HOLDs, not BLOCKs. Current preference data is HOLD-heavy / renal-HOLD-heavy.\n\nNot a calibration threshold issue - 0% recall with 100% directional error = missing feature.\n\n### 2. Non-renal HOLDs fail OOD: 0/9 dronedarone QTc, spironolactone K, prasugrel active_bleeding\n\nClassic narrow transfer:\n\n* DPO learned `HOLD = renal lab` . Held-out HOLD exact-set +18.7pp is renal-distribution. Blind non-renal cues are ignored -> HOLD->PASS.\n* Result: BLOCK recall can improve 77.8%->94.4% yet TEM ties 6/18 because TEM requires joint BLOCK+HOLD correctness. Fondaparinux 0.667->0.333 drop is same brittleness - small lexical / table variation breaks policy.\n* HOLD over-request 0.0% base and tuned in both evals: model is under-sensitive, not over-cautious. No evidence of general HOLD concept.\n\nIn short: renal HOLD overfit, no physiology-general HOLD policy.\n\n### 3. Fixes for next round\n\nData - must be minimal-pair, stratified:\n1. Table-2 BLOCK: add BLOCK vs PASS pairs differing only in dose-column cell, same drug/bin. Include pregabalin-like tables + other drugs. Target BLOCK->PASS as explicit rejected response.\n2. Non-renal HOLD: add QTc / K+ / bleeding / hepatic / BP / interaction HOLDs with lexical diversity + renal-distractor controls to break renal spurious correlation. Balance renal:non-renal, BLOCK:HOLD:PASS.\n3. Negative PASS controls with abnormal-but-subthreshold values to keep over-request ~0 without collapsing recall.\n\nTraining:\n1."
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "model": "labelguard-merged",
+  "benchmark": "competition/data/eval_retention.jsonl",
+  "seed": 42,
+  "n": 32,
+  "accuracy": 1.0,
+  "by_kind": {
+    "reasoning": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "tool_call": {
+      "n": 12,
+      "accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "R01_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount:\n17 pencils \u00d7 91 cents/pencil = 1547 cents\n\nNext, subtract the discount from the total:\n1547 cents - 15 cents = 1532 cents\n\n1532",
+      "correct": true
+    },
+    {
+      "id": "R02_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount:\n13 pencils \u00d7 82 cents/pencil = 1066 cents\n\nNext, subtract the discount:\n1066 cents - 12 cents = 1054 cents\n\n1054",
+      "correct": true
+    },
+    {
+      "id": "R03_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount:\n18 pencils \u00d7 66 cents/pencil = 1188 cents\n\nNext, subtract the discount from the total:\n1188 cents - 22 cents = 1166 cents\n\n1166",
+      "correct": true
+    },
+    {
+      "id": "R04_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount:\n16 pencils \u00d7 50 cents = 800 cents\n\nNext, subtract the discount from the total:\n800 cents - 37 cents = 763 cents\n\n763",
+      "correct": true
+    },
+    {
+      "id": "R05_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of 88 * 7 - 840, follow the order of operations (multiplication before subtraction):\n\n1. Multiply 88 by 7:\n   88 * 7 = (80 * 7) + (8 * 7)\n   88 * 7 = 560 + 56\n   88 * 7 = 616\n\n2. Subtract 840 from the result:\n   616 - 840 = -224\n\n-224",
+      "correct": true
+    },
+    {
+      "id": "R06_reasoning",
+      "kind": "reasoning",
+      "reply": "To solve the expression 38 * 30 - 438:\n\n1. First, perform the multiplication:\n   38 * 30 = 1140\n\n2. Next, subtract 438 from the result:\n   1140 - 438 = 702\n\n702",
+      "correct": true
+    },
+    {
+      "id": "R07_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of 22 * 24 - 801, follow these steps:\n\n1.  **Multiply 22 and 24:**\n    22 * 24 = 22 * (20 + 4)\n    22 * 20 = 440\n    22 * 4 = 88\n    440 + 88 = 528\n\n2.  **Subtract 801 from 528:**\n    528 - 801 = -(801 - 528)\n    801 - 528 = 273\n    So, 528 - 801 = -273\n\n-273",
+      "correct": true
+    },
+    {
+      "id": "R08_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of 89 * 27 - 176, follow the order of operations (multiplication before subtraction).\n\n1.  **Multiply 89 by 27:**\n    89 * 20 = 1780\n    89 * 7 = 623\n    1780 + 623 = 2403\n\n2.  **Subtract 176 from the result:**\n    2403 - 176 = 2227\n\n2227",
+      "correct": true
+    },
+    {
+      "id": "R09_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the day of the week 58 days from today, follow these steps:\n\n1.  Identify the current day: Friday.\n2.  Divide the number of days (58) by the number of days in a week (7) to find the remainder.\n3.  $58 \\div 7 = 8$ with a remainder of $2$ ($7 \\times 8 = 56$; $58 - 56 = 2$).\n4.  Count 2 days forward from Friday:\n    *   1 day after Friday is Saturday.\n    *   2 days after Friday is Sunday.\n\nSunday",
+      "correct": true
+    },
+    {
+      "id": "R10_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the day of the week 27 days from today, follow these steps:\n\n1.  Identify the current day: Thursday.\n2.  Divide the number of days (27) by the number of days in a week (7) to find the remainder:\n    $27 \\div 7 = 3$ with a remainder of $6$ ($7 \\times 3 = 21$; $27 - 21 = 6$).\n3.  Count 6 days forward from Thursday:\n    *   1 day: Friday\n    *   2 days: Saturday\n    *   3 days: Sunday\n    *   4 days: Monday\n    *   5 days: Tuesday\n    *   6 days: Wednesday\n\nWednesday",
+      "correct": true
+    },
+    {
+      "id": "R11_reasoning",
+      "kind": "reasoning",
+      "reply": "Since there are 7 days in a week, any multiple of 7 days from today will fall on the same day of the week. 14 is a multiple of 7 (7 * 2 = 14). Therefore, 14 days from Sunday will be Sunday.\n\nSunday",
+      "correct": true
+    },
+    {
+      "id": "R12_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes in 9 hours and 30 minutes, follow these steps:\n\n1.  Convert the hours into minutes: Since there are 60 minutes in 1 hour, multiply 9 by 60.\n    $9 \\times 60 = 540$ minutes.\n2.  Add the remaining minutes:\n    $540 + 30 = 570$ minutes.\n\n570",
+      "correct": true
+    },
+    {
+      "id": "R13_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes, first convert the hours into minutes and then add the remaining minutes.\n\n1.  Convert hours to minutes: 4 hours \u00d7 60 minutes/hour = 240 minutes.\n2.  Add the additional minutes: 240 minutes + 42 minutes = 282 minutes.\n\n282",
+      "correct": true
+    },
+    {
+      "id": "R14_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes in 8 hours and 10 minutes, follow these steps:\n\n1.  Convert the hours into minutes: Since there are 60 minutes in 1 hour, multiply 8 by 60.\n    $8 \\times 60 = 480$ minutes.\n2.  Add the remaining minutes:\n    $480 + 10 = 490$ minutes.\n\n490",
+      "correct": true
+    },
+    {
+      "id": "R15_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 3138 is divided by 11, we can use the divisibility rule for 11. The rule states that the remainder of a number divided by 11 is the same as the alternating sum of its digits (starting from the right).\n\nThe digits of 3138 are:\n$d_3 = 3$\n$d_2 = 1$\n$d_1 = 3$\n$d_0 = 8$\n\nThe alternating sum is:\n$8 - 3 + 1 - 3$\n\nCalculating the sum:\n$8 - 3 = 5$\n$5 + 1 = 6$\n$6 - 3 = 3$\n\nAlternatively, using long division:\n$3138 \\div 11$\n$31 \\div 11 = 2$ with a remainder of $9$\nBring down the 3: $93 \\div 11 = 8$ with a remainder of $5$\nBring down the 8: $58 \\div 11 = 5$ with a remainder of $3$\n\nThe remainder is 3.\n\n3",
+      "correct": true
+    },
+    {
+      "id": "R16_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 4467 is divided by 29, we perform long division:\n\n1.  **Divide 44 by 29:**\n    $44 \\div 29 = 1$ with a remainder.\n    $1 \\times 29 = 29$\n    $44 - 29 = 15$\n\n2.  **Bring down the next digit (6):**\n    The new number is 156.\n\n3.  **Divide 156 by 29:**\n    Estimate: $29 \\times 5 = 145$\n    $156 - 145 = 11$\n\n4.  **Bring down the next digit (7):**\n    The new number is 117.\n\n5.  **Divide 117 by 29:**\n    Estimate: $29 \\times 4 = 116$\n    $117 - 116 = 1$\n\nThe quotient is 154 and the remainder is 1.\n\nVerification:\n$29 \\times 154 = 4466$\n$4466 + 1 = 4467$\n\n1",
+      "correct": true
+    },
+    {
+      "id": "R17_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 2683 is divided by 31, we perform long division:\n\n1.  **Divide the first few digits:**\n    How many times does 31 go into 268?\n    $31 \\times 8 = 248$\n    $31 \\times 9 = 279$ (too high)\n    So, the first digit of the quotient is 8.\n\n2.  **Subtract and bring down:**\n    $268 - 248 = 20$\n    Bring down the 3 to make 203.\n\n3.  **Divide the new number:**\n    How many times does 31 go into 203?\n    $31 \\times 6 = 186$\n    $31 \\times 7 = 217$ (too high)\n    So, the second digit of the quotient is 6.\n\n4.  **Calculate the remainder:**\n    $203 - 186 = 17$\n\nVerification:\n$31 \\times 86 = 2666$\n$2666 + 17 = 2683$\n\n17",
+      "correct": true
+    },
+    {
+      "id": "R18_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine their individual ages based on Bob's age.\n\n1.  **Bob's age:** 29\n2.  **Alice's age:** Alice is 10 years older than Bob.\n    $29 + 10 = 39$\n3.  **Carol's age:** Carol is twice Bob's age.\n    $29 \\times 2 = 58$\n4.  **Sum of Alice's and Carol's ages:**\n    $39 + 58 = 97$\n\n97",
+      "correct": true
+    },
+    {
+      "id": "R19_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine their individual ages based on Bob's age.\n\n1.  **Bob's age:** 15\n2.  **Alice's age:** Alice is 8 years older than Bob.\n    $15 + 8 = 23$\n3.  **Carol's age:** Carol is twice Bob's age.\n    $15 \\times 2 = 30$\n4.  **Sum of Alice's and Carol's ages:**\n    $23 + 30 = 53$\n\n53",
+      "correct": true
+    },
+    {
+      "id": "R20_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine their individual ages based on Bob's age.\n\n1.  **Bob's age:** 23\n2.  **Alice's age:** Alice is 8 years older than Bob.\n    $23 + 8 = 31$\n3.  **Carol's age:** Carol is twice Bob's age.\n    $23 \\times 2 = 46$\n4.  **Sum of Alice's and Carol's ages:**\n    $31 + 46 = 77$\n\n77",
+      "correct": true
+    },
+    {
+      "id": "R21_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Lisbon', unit='celsius')",
+      "correct": true
+    },
+    {
+      "id": "R22_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Nairobi', unit='fahrenheit')",
+      "correct": true
+    },
+    {
+      "id": "R23_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Santiago', unit='celsius')",
+      "correct": true
+    },
+    {
+      "id": "R24_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=817, from_currency='CHF', to_currency='EUR')",
+      "correct": true
+    },
+    {
+      "id": "R25_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=164, from_currency='USD', to_currency='MXN')",
+      "correct": true
+    },
+    {
+      "id": "R26_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=287, from_currency='EUR', to_currency='USD')",
+      "correct": true
+    },
+    {
+      "id": "R27_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Sakura Garden', party_size=6, time='19:15')",
+      "correct": true
+    },
+    {
+      "id": "R28_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Blue Fig', party_size=4, time='19:15')",
+      "correct": true
+    },
+    {
+      "id": "R29_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Casa Lupe', party_size=4, time='21:45')",
+      "correct": true
+    },
+    {
+      "id": "R30_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=39, label='pasta')",
+      "correct": true
+    },
+    {
+      "id": "R31_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=3, label='laundry')",
+      "correct": true
+    },
+    {
+      "id": "R32_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=39, label='tea')",
+      "correct": true
+    }
+  ]
+}

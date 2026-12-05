@@ -1,0 +1,58 @@
+{
+  "chart_overlap_note": "the chart is a fixed 25-field template, so its shared field names and phrasing are structural",
+  "chart_section_13gram_overlap": {
+    "eval_rows": 144,
+    "max": 0.2157,
+    "mean": 0.0713,
+    "rows_over_50_percent": 0
+  },
+  "clean": true,
+  "eval_drugs": [
+    "edoxaban tosylate",
+    "eplerenone",
+    "pregabalin",
+    "valacyclovir hydrochloride"
+  ],
+  "eval_rows": 144,
+  "exact_overlap_counts": {
+    "drug": 0,
+    "row_id": 0,
+    "rule_id": 0,
+    "set_id": 0,
+    "triplet_id": 0,
+    "user_message": 0
+  },
+  "exact_overlap_values": {
+    "drug": [],
+    "row_id": [],
+    "rule_id": [],
+    "set_id": [],
+    "triplet_id": [],
+    "user_message": []
+  },
+  "label_section_13gram_overlap": {
+    "eval_rows": 144,
+    "max": 0.0569,
+    "mean": 0.0154,
+    "rows_over_50_percent": 0
+  },
+  "ngram_words": 13,
+  "system_prompt": "excluded: identical on every row, so it carries no per-row signal",
+  "train_drugs": [
+    "apixaban",
+    "dabigatran etexilate mesylate",
+    "dofetilide",
+    "enoxaparin sodium",
+    "gabapentin",
+    "oseltamivir phosphate",
+    "rivaroxaban",
+    "sotalol hydrochloride"
+  ],
+  "train_rows": 384,
+  "user_message_13gram_overlap": {
+    "eval_rows": 144,
+    "max": 0.0587,
+    "mean": 0.0167,
+    "rows_over_50_percent": 0
+  }
+}

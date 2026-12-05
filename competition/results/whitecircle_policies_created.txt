@@ -1,0 +1,5 @@
+rewards:
+  - source: whitecircle
+    name: labelguard_trace
+    environment_id: aeb884bd-bb13-41c3-b2bd-b2f47bbb8842
+    checklist: [a6057b89-c451-412b-a78c-3f90f8826a51, 5b342637-0e9f-4f03-8e9c-9b82a458f816, 6635b674-d324-4a57-9715-e00b772ab11a, 6399459b-e2d6-41fb-a396-49fe1c446583]

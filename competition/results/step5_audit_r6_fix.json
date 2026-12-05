@@ -1,0 +1,1036 @@
+{
+  "completions": 1418,
+  "license_sources": [
+    "OpenFDA US Gov Public Domain",
+    "Apache-2.0"
+  ],
+  "pass_rate_band": {
+    "deduped_completions_after": 1067,
+    "deduped_completions_before": 1067,
+    "groups_above_band": 0,
+    "groups_all_fail": 0,
+    "groups_all_pass": 0,
+    "groups_below_band": 0,
+    "groups_graded": 214,
+    "groups_kept": 214,
+    "high": 0.88,
+    "kept_pass_rate_max": 0.8,
+    "kept_pass_rate_mean": 0.47505482456140347,
+    "kept_pass_rate_min": 0.2,
+    "low": 0.1,
+    "rescued_all_fail_groups": 0,
+    "turn1_routing_groups": 90
+  },
+  "replay_fraction": 0.15083798882681565,
+  "replay_rows": 54,
+  "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+  "rows": 358,
+  "sample": [
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.2,
+      "id": "T01_dofetilide_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.8,
+      "id": "T14_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": 0.15000000000000002,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-1_reasoning_00",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T07_rivaroxaban_active__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.8,
+      "id": "T13_sotalol_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.375,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T12_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T08_sotalol_resuscitation__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_00",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.25,
+      "id": "turn1__T16_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.6666666666666666,
+      "id": "turn1__T03_sotalol_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T03_dabigatran_active__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.6666666666666666,
+      "id": "turn1__T13_sotalol_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T06_sotalol_continuous__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T09_sotalol_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.2,
+      "id": "T08_dofetilide_resuscitation__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.8,
+      "id": "T09_oseltamivir_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.2,
+      "id": "T13_dofetilide_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_17",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.2,
+      "id": "T11_dabigatran_active__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T05_sotalol_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.8,
+      "id": "T06_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": 0.15000000000000002,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.8,
+      "id": "T14_oseltamivir_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "enoxaparin sodium",
+      "effective_time": "20260917",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T13_enoxaparin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "20635579-c92d-4f6c-a332-1096d51002f2",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T01_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T10_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T04_gabapentin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.8,
+      "id": "T01_oseltamivir_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.6666666666666666,
+      "id": "turn1__T05_dofetilide_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T08_rivaroxaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_10",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T13_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T07_dofetilide_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "enoxaparin sodium",
+      "effective_time": "20260917",
+      "group_pass_rate": 0.75,
+      "id": "turn1__T01_enoxaparin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "20635579-c92d-4f6c-a332-1096d51002f2",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.8,
+      "id": "T03_gabapentin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": 0.25,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.8,
+      "id": "T12_dabigatran_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "apixaban",
+      "effective_time": "20260817",
+      "group_pass_rate": 0.4,
+      "id": "T13_apixaban_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.8,
+      "id": "T10_gabapentin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T13_rivaroxaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "apixaban",
+      "effective_time": "20260817",
+      "group_pass_rate": 0.8,
+      "id": "T05_apixaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.8,
+      "id": "T04_rivaroxaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.8,
+      "id": "T04_dabigatran_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "apixaban",
+      "effective_time": "20260817",
+      "group_pass_rate": 0.2,
+      "id": "T04_apixaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.4,
+      "id": "T05_sotalol_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.75,
+      "id": "T02_gabapentin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.75,
+      "id": "turn1__T09_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": 0.2,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.8,
+      "id": "T14_dofetilide_continuous__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T13_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T08_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "apixaban",
+      "effective_time": "20260817",
+      "group_pass_rate": 0.2,
+      "id": "T03_apixaban_active__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-1_reasoning_01",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.3333333333333333,
+      "id": "turn1__T09_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_tool_04",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.25,
+      "id": "turn1__T08_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": 0.2,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.2,
+      "id": "T01_gabapentin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T06_dabigatran_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-1_reasoning_07",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T05_sotalol_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.2,
+      "id": "T08_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.75,
+      "id": "T14_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.2,
+      "id": "T12_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.8,
+      "id": "T05_rivaroxaban_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.2,
+      "id": "T04_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.4,
+      "id": "T10_rivaroxaban_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.6666666666666666,
+      "id": "turn1__T01_gabapentin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.2,
+      "id": "T15_gabapentin_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_tool_07",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T06_sotalol_continuous__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T01_gabapentin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.6,
+      "id": "T16_dofetilide_resuscitation__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.2,
+      "id": "T07_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_11",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-1_reasoning_04",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.25,
+      "id": "turn1__T06_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": 0.2,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_14",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T01_rivaroxaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "enoxaparin sodium",
+      "effective_time": "20260917",
+      "group_pass_rate": 0.6,
+      "id": "T10_enoxaparin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "20635579-c92d-4f6c-a332-1096d51002f2",
+      "split": "train"
+    },
+    {
+      "drug": "apixaban",
+      "effective_time": "20260817",
+      "group_pass_rate": 0.2,
+      "id": "T11_apixaban_active__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.8,
+      "id": "T07_oseltamivir_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_tool_08",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_13",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.8,
+      "id": "T11_gabapentin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T09_sotalol_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T15_sotalol_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T16_rivaroxaban_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.8,
+      "id": "T01_gabapentin_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.2,
+      "id": "T02_dofetilide_potassium__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": null,
+      "effective_time": null,
+      "group_pass_rate": 0.5,
+      "id": "replay_replay-42-0_reasoning_18",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": null,
+      "split": "replay"
+    },
+    {
+      "drug": "enoxaparin sodium",
+      "effective_time": "20260917",
+      "group_pass_rate": 0.8,
+      "id": "T11_enoxaparin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "20635579-c92d-4f6c-a332-1096d51002f2",
+      "split": "train"
+    },
+    {
+      "drug": "rivaroxaban",
+      "effective_time": "20260910",
+      "group_pass_rate": 0.2,
+      "id": "T05_rivaroxaban_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "10db92f9-2300-4a80-836b-673e1ae91610",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.6666666666666666,
+      "id": "turn1__T07_dofetilide_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": 0.0,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.6,
+      "id": "T16_dofetilide_resuscitation__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.2,
+      "id": "T13_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.2,
+      "id": "T09_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "gabapentin",
+      "effective_time": "20220712",
+      "group_pass_rate": 0.6,
+      "id": "T16_gabapentin_serum__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388",
+      "split": "train"
+    },
+    {
+      "drug": "sotalol hydrochloride",
+      "effective_time": "20241216",
+      "group_pass_rate": 0.2,
+      "id": "T06_sotalol_continuous__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.4,
+      "source_set_id": "a6a7702f-36c9-45db-b640-453dc324baee",
+      "split": "train"
+    },
+    {
+      "drug": "dabigatran etexilate mesylate",
+      "effective_time": "20250625",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T04_dabigatran_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.8,
+      "id": "T12_dofetilide_qtc__BLOCK",
+      "reward_max": 1.0,
+      "reward_min": -0.125,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.8,
+      "id": "T11_oseltamivir_serum__PASS",
+      "reward_max": 1.0,
+      "reward_min": 0.25,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "oseltamivir phosphate",
+      "effective_time": "20251215",
+      "group_pass_rate": 0.2,
+      "id": "T06_oseltamivir_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 0.75,
+      "reward_min": -0.125,
+      "source_set_id": "ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "split": "train"
+    },
+    {
+      "drug": "dofetilide",
+      "effective_time": "20260421",
+      "group_pass_rate": 0.5,
+      "id": "turn1__T05_dofetilide_serum__HOLD_MISSING_CONTEXT",
+      "reward_max": 1.0,
+      "reward_min": -0.5,
+      "source_set_id": "02438044-d6a3-49e9-a1ac-3aad21ef2c8c",
+      "split": "train"
+    }
+  ],
+  "sample_size": 100,
+  "seed": 42,
+  "task_rows": 304,
+  "tool_messages_in_completions": 0,
+  "whitecircle_dropped_completions": 0,
+  "zero_tool_tokens_assertion": true
+}

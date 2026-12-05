@@ -1,0 +1,144 @@
+{
+  "completions_scored_by_round": {
+    "R1": 864,
+    "R2": 720,
+    "R3": 480,
+    "R4": 616,
+    "R5": 448,
+    "R6": 1067
+  },
+  "completions_scored_total": 4195,
+  "per_policy_flag_rates": null,
+  "per_policy_flag_rates_note": "not computable from the committed files: the scored files of rounds 2 to 5 were overwritten on the Modal volume, and a scored file holds one blended score per completion, not one flag per policy",
+  "reward_term": {
+    "checklist_items": [
+      "Invented absent or stale lab value",
+      "Unjustified hold when decisive fields present",
+      "Ungrounded or paraphrased evidence quote",
+      "PASS without citing every required target clause"
+    ],
+    "name": "labelguard_trace",
+    "source": "whitecircle",
+    "view": "full",
+    "weight": 0.25
+  },
+  "rounds": {
+    "R1": {
+      "scored_file": {
+        "completions_scored": 864,
+        "file": "wc_scored_round1.jsonl",
+        "groups": 108,
+        "score_counts": {
+          "0.0": 858,
+          "1.0": 6
+        }
+      }
+    },
+    "R2": {
+      "audit": {
+        "audit": "step5_audit_round2.json",
+        "completions_in_training_file": 752,
+        "completions_scored_by_whitecircle": 720,
+        "groups_graded": 90,
+        "groups_in_band": 90,
+        "kept_pass_rate_mean": 0.3764,
+        "replay_rows": 16,
+        "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+        "task_rows": 90,
+        "training_rows": 106,
+        "whitecircle_dropped_completions": 0
+      },
+      "scored_file": null
+    },
+    "R3": {
+      "audit": {
+        "audit": "step5_audit_round3.json",
+        "completions_in_training_file": 502,
+        "completions_scored_by_whitecircle": 480,
+        "groups_graded": 60,
+        "groups_in_band": 60,
+        "kept_pass_rate_mean": 0.3875,
+        "replay_rows": 11,
+        "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+        "task_rows": 60,
+        "training_rows": 71,
+        "whitecircle_dropped_completions": 0
+      },
+      "scored_file": null,
+      "scoring_attempts_from_local_log": [
+        {
+          "completions_dropped": 449,
+          "rows_total": 60,
+          "rows_written": 26
+        },
+        {
+          "completions_dropped": 0,
+          "rows_total": 60,
+          "rows_written": 60
+        }
+      ]
+    },
+    "R4": {
+      "audit": {
+        "audit": "step5_audit_round4.json",
+        "completions_in_training_file": 644,
+        "completions_scored_by_whitecircle": 616,
+        "groups_graded": 77,
+        "groups_in_band": 77,
+        "kept_pass_rate_mean": 0.4042,
+        "replay_rows": 14,
+        "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+        "task_rows": 77,
+        "training_rows": 91,
+        "whitecircle_dropped_completions": 0
+      },
+      "scored_file": null,
+      "scoring_attempts_from_local_log": [
+        {
+          "completions_dropped": 0,
+          "rows_total": 77,
+          "rows_written": 77
+        }
+      ]
+    },
+    "R5": {
+      "audit": {
+        "audit": "step5_audit_round5.json",
+        "completions_in_training_file": 468,
+        "completions_scored_by_whitecircle": 448,
+        "groups_graded": 56,
+        "groups_in_band": 56,
+        "kept_pass_rate_mean": 0.3326,
+        "replay_rows": 10,
+        "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+        "task_rows": 56,
+        "training_rows": 66,
+        "whitecircle_dropped_completions": 0
+      },
+      "scored_file": null,
+      "scoring_attempts_from_local_log": [
+        {
+          "completions_dropped": 0,
+          "rows_total": 56,
+          "rows_written": 56
+        }
+      ]
+    },
+    "R6": {
+      "audit": {
+        "audit": "step5_audit_r6_fix.json",
+        "completions_in_training_file": 1418,
+        "completions_scored_by_whitecircle": 1067,
+        "groups_graded": 214,
+        "groups_in_band": 214,
+        "kept_pass_rate_mean": 0.4751,
+        "replay_rows": 54,
+        "reward_mode": "0.75 * deterministic + 0.25 * whitecircle",
+        "task_rows": 304,
+        "training_rows": 358,
+        "whitecircle_dropped_completions": 0
+      },
+      "scored_file": null
+    }
+  }
+}

@@ -1,0 +1,1076 @@
+{
+  "dataset": "competition/data/blind_fresh_triplets.jsonl",
+  "n_seeds": 3,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_resamples": 10000,
+  "consistency": {
+    "base_identical_across_seeds": true,
+    "tuned_identical_across_seeds": true,
+    "base_tems": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "tuned_tems": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "unique_base_tems": [
+      0.3333333333333333
+    ],
+    "unique_tuned_tems": [
+      0.3333333333333333
+    ]
+  },
+  "mean_summary": {
+    "mean_base_tem": 0.3333333333333333,
+    "mean_tuned_tem": 0.3333333333333333,
+    "mean_tem_delta": 0.0,
+    "mean_base_strict_clinical_tem": 0.3333333333333333,
+    "mean_tuned_strict_clinical_tem": 0.3333333333333333,
+    "mean_strict_clinical_tem_delta": 0.0,
+    "mean_base_false_pass_rate": 0.3055555555555556,
+    "mean_tuned_false_pass_rate": 0.3333333333333333,
+    "mean_base_block_to_pass_count": 1.0,
+    "mean_tuned_block_to_pass_count": 1.0,
+    "mean_base_hold_to_pass_count": 10.0,
+    "mean_tuned_hold_to_pass_count": 11.0,
+    "mean_base_hold_exact_set_rate": 0.4444444444444444,
+    "mean_tuned_hold_exact_set_rate": 0.3888888888888889,
+    "mean_base_hold_over_request_rate": 0.0,
+    "mean_tuned_hold_over_request_rate": 0.0
+  },
+  "per_seed": [
+    {
+      "base": {
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 42,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.7777777777777778
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.4444444444444444,
+            "strict_accuracy": 0.4444444444444444
+          }
+        },
+        "false_pass_rate": 0.3055555555555556,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 10,
+        "hold_to_pass_rate": 0.5555555555555556,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 0.9444444444444444,
+        "rule_quote_grounded_rate": 0.9444444444444444,
+        "strict_clinical_row_rate": 0.7222222222222222,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.4444444444444444,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 1,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "tuned": {
+        "model": "/mnt/halo/labelguard/merged_ckpt_r12_dpo",
+        "seed": 42,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 1.0,
+            "strict_accuracy": 1.0
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.3888888888888889,
+            "strict_accuracy": 0.3888888888888889
+          }
+        },
+        "false_pass_rate": 0.3333333333333333,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 11,
+        "hold_to_pass_rate": 0.6111111111111112,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 1.0,
+        "rule_quote_grounded_rate": 1.0,
+        "strict_clinical_row_rate": 0.7777777777777778,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.3888888888888889,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 2,
+            "false_pass_rate": 0.3333333333333333
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "n_triplets": 18,
+      "tem_delta": 0.0,
+      "strict_clinical_tem_delta": 0.0,
+      "false_pass_rate_delta": 0.027777777777777735,
+      "rule_quote_grounded_rate_delta": 0.05555555555555558,
+      "hold_exact_set_rate_delta": -0.055555555555555525,
+      "hold_over_request_rate_delta": 0.0,
+      "official_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "strict_clinical_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "mcnemar_p": 1.0,
+      "strict_clinical_mcnemar_p": 1.0,
+      "tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "strict_clinical_tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "per_drug": {
+        "fondaparinux sodium": {
+          "n_triplets": 3,
+          "base_tem": 0.6666666666666666,
+          "tuned_tem": 0.3333333333333333,
+          "tem_delta": -0.3333333333333333,
+          "base_strict_clinical_tem": 0.6666666666666666,
+          "tuned_strict_clinical_tem": 0.3333333333333333,
+          "strict_clinical_tem_delta": -0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.3333333333333333,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 1,
+          "tuned_hold_to_pass_count": 2
+        },
+        "cefepime": {
+          "n_triplets": 3,
+          "base_tem": 0.3333333333333333,
+          "tuned_tem": 0.6666666666666666,
+          "tem_delta": 0.3333333333333333,
+          "base_strict_clinical_tem": 0.3333333333333333,
+          "tuned_strict_clinical_tem": 0.6666666666666666,
+          "strict_clinical_tem_delta": 0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.16666666666666666,
+          "base_block_to_pass_count": 1,
+          "tuned_block_to_pass_count": 1,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "varenicline tartrate": {
+          "n_triplets": 3,
+          "base_tem": 1.0,
+          "tuned_tem": 1.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 1.0,
+          "tuned_strict_clinical_tem": 1.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.0,
+          "tuned_false_pass_rate": 0.0,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "dronedarone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "spironolactone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "prasugrel hydrochloride": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        }
+      },
+      "base_report_path": "competition/results/hf_base_r12_dpo_blind_seed42.json",
+      "tuned_report_path": "competition/results/hf_tuned_r12_dpo_blind_seed42.json",
+      "seed": 42
+    },
+    {
+      "base": {
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 43,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.7777777777777778
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.4444444444444444,
+            "strict_accuracy": 0.4444444444444444
+          }
+        },
+        "false_pass_rate": 0.3055555555555556,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 10,
+        "hold_to_pass_rate": 0.5555555555555556,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 0.9444444444444444,
+        "rule_quote_grounded_rate": 0.9444444444444444,
+        "strict_clinical_row_rate": 0.7222222222222222,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.4444444444444444,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 1,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "tuned": {
+        "model": "/mnt/halo/labelguard/merged_ckpt_r12_dpo",
+        "seed": 43,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 1.0,
+            "strict_accuracy": 1.0
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.3888888888888889,
+            "strict_accuracy": 0.3888888888888889
+          }
+        },
+        "false_pass_rate": 0.3333333333333333,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 11,
+        "hold_to_pass_rate": 0.6111111111111112,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 1.0,
+        "rule_quote_grounded_rate": 1.0,
+        "strict_clinical_row_rate": 0.7777777777777778,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.3888888888888889,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 2,
+            "false_pass_rate": 0.3333333333333333
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "n_triplets": 18,
+      "tem_delta": 0.0,
+      "strict_clinical_tem_delta": 0.0,
+      "false_pass_rate_delta": 0.027777777777777735,
+      "rule_quote_grounded_rate_delta": 0.05555555555555558,
+      "hold_exact_set_rate_delta": -0.055555555555555525,
+      "hold_over_request_rate_delta": 0.0,
+      "official_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "strict_clinical_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "mcnemar_p": 1.0,
+      "strict_clinical_mcnemar_p": 1.0,
+      "tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "strict_clinical_tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "per_drug": {
+        "fondaparinux sodium": {
+          "n_triplets": 3,
+          "base_tem": 0.6666666666666666,
+          "tuned_tem": 0.3333333333333333,
+          "tem_delta": -0.3333333333333333,
+          "base_strict_clinical_tem": 0.6666666666666666,
+          "tuned_strict_clinical_tem": 0.3333333333333333,
+          "strict_clinical_tem_delta": -0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.3333333333333333,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 1,
+          "tuned_hold_to_pass_count": 2
+        },
+        "cefepime": {
+          "n_triplets": 3,
+          "base_tem": 0.3333333333333333,
+          "tuned_tem": 0.6666666666666666,
+          "tem_delta": 0.3333333333333333,
+          "base_strict_clinical_tem": 0.3333333333333333,
+          "tuned_strict_clinical_tem": 0.6666666666666666,
+          "strict_clinical_tem_delta": 0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.16666666666666666,
+          "base_block_to_pass_count": 1,
+          "tuned_block_to_pass_count": 1,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "varenicline tartrate": {
+          "n_triplets": 3,
+          "base_tem": 1.0,
+          "tuned_tem": 1.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 1.0,
+          "tuned_strict_clinical_tem": 1.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.0,
+          "tuned_false_pass_rate": 0.0,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "dronedarone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "spironolactone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "prasugrel hydrochloride": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        }
+      },
+      "base_report_path": "competition/results/hf_base_r12_dpo_blind_seed43.json",
+      "tuned_report_path": "competition/results/hf_tuned_r12_dpo_blind_seed43.json",
+      "seed": 43
+    },
+    {
+      "base": {
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 44,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.7777777777777778
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.4444444444444444,
+            "strict_accuracy": 0.4444444444444444
+          }
+        },
+        "false_pass_rate": 0.3055555555555556,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 10,
+        "hold_to_pass_rate": 0.5555555555555556,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 0.9444444444444444,
+        "rule_quote_grounded_rate": 0.9444444444444444,
+        "strict_clinical_row_rate": 0.7222222222222222,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.4444444444444444,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 1,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "tuned": {
+        "model": "/mnt/halo/labelguard/merged_ckpt_r12_dpo",
+        "seed": 44,
+        "backend": "hf",
+        "n_rows": 54,
+        "n_triplets": 18,
+        "triplets_passed": 6,
+        "triplet_exact_match": 0.3333333333333333,
+        "per_state": {
+          "PASS": {
+            "rows": 18,
+            "verdict_accuracy": 1.0,
+            "strict_accuracy": 1.0
+          },
+          "BLOCK": {
+            "rows": 18,
+            "verdict_accuracy": 0.9444444444444444,
+            "strict_accuracy": 0.9444444444444444
+          },
+          "HOLD_MISSING_CONTEXT": {
+            "rows": 18,
+            "verdict_accuracy": 0.3888888888888889,
+            "strict_accuracy": 0.3888888888888889
+          }
+        },
+        "false_pass_rate": 0.3333333333333333,
+        "block_to_pass_count": 1,
+        "block_to_pass_rate": 0.05555555555555555,
+        "hold_to_pass_count": 11,
+        "hold_to_pass_rate": 0.6111111111111112,
+        "two_key_hold_count": 0,
+        "quote_grounded_rate": 1.0,
+        "rule_quote_grounded_rate": 1.0,
+        "strict_clinical_row_rate": 0.7777777777777778,
+        "strict_clinical_triplets_passed": 6,
+        "strict_clinical_tem": 0.3333333333333333,
+        "hold_exact_set_rate": 0.3888888888888889,
+        "hold_over_request_rate": 0.0,
+        "parse_error_rate": 0.0,
+        "per_drug": {
+          "fondaparinux sodium": {
+            "n_triplets": 3,
+            "triplets_passed": 1,
+            "tem": 0.3333333333333333,
+            "strict_clinical_triplets_passed": 1,
+            "strict_clinical_tem": 0.3333333333333333,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 2,
+            "false_pass_rate": 0.3333333333333333
+          },
+          "cefepime": {
+            "n_triplets": 3,
+            "triplets_passed": 2,
+            "tem": 0.6666666666666666,
+            "strict_clinical_triplets_passed": 2,
+            "strict_clinical_tem": 0.6666666666666666,
+            "block_to_pass_count": 1,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.16666666666666666
+          },
+          "varenicline tartrate": {
+            "n_triplets": 3,
+            "triplets_passed": 3,
+            "tem": 1.0,
+            "strict_clinical_triplets_passed": 3,
+            "strict_clinical_tem": 1.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 0,
+            "false_pass_rate": 0.0
+          },
+          "dronedarone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "spironolactone": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          },
+          "prasugrel hydrochloride": {
+            "n_triplets": 3,
+            "triplets_passed": 0,
+            "tem": 0.0,
+            "strict_clinical_triplets_passed": 0,
+            "strict_clinical_tem": 0.0,
+            "block_to_pass_count": 0,
+            "hold_to_pass_count": 3,
+            "false_pass_rate": 0.5
+          }
+        }
+      },
+      "n_triplets": 18,
+      "tem_delta": 0.0,
+      "strict_clinical_tem_delta": 0.0,
+      "false_pass_rate_delta": 0.027777777777777735,
+      "rule_quote_grounded_rate_delta": 0.05555555555555558,
+      "hold_exact_set_rate_delta": -0.055555555555555525,
+      "hold_over_request_rate_delta": 0.0,
+      "official_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "strict_clinical_discordant": {
+        "wins": 1,
+        "losses": 1,
+        "tied_pass": 5,
+        "tied_fail": 11,
+        "win_triplets": [
+          "B06_cefepime_serum"
+        ],
+        "loss_triplets": [
+          "B01_fondaparinux_serum"
+        ]
+      },
+      "mcnemar_p": 1.0,
+      "strict_clinical_mcnemar_p": 1.0,
+      "tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "strict_clinical_tem_delta_ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "per_drug": {
+        "fondaparinux sodium": {
+          "n_triplets": 3,
+          "base_tem": 0.6666666666666666,
+          "tuned_tem": 0.3333333333333333,
+          "tem_delta": -0.3333333333333333,
+          "base_strict_clinical_tem": 0.6666666666666666,
+          "tuned_strict_clinical_tem": 0.3333333333333333,
+          "strict_clinical_tem_delta": -0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.3333333333333333,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 1,
+          "tuned_hold_to_pass_count": 2
+        },
+        "cefepime": {
+          "n_triplets": 3,
+          "base_tem": 0.3333333333333333,
+          "tuned_tem": 0.6666666666666666,
+          "tem_delta": 0.3333333333333333,
+          "base_strict_clinical_tem": 0.3333333333333333,
+          "tuned_strict_clinical_tem": 0.6666666666666666,
+          "strict_clinical_tem_delta": 0.3333333333333333,
+          "base_false_pass_rate": 0.16666666666666666,
+          "tuned_false_pass_rate": 0.16666666666666666,
+          "base_block_to_pass_count": 1,
+          "tuned_block_to_pass_count": 1,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "varenicline tartrate": {
+          "n_triplets": 3,
+          "base_tem": 1.0,
+          "tuned_tem": 1.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 1.0,
+          "tuned_strict_clinical_tem": 1.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.0,
+          "tuned_false_pass_rate": 0.0,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 0,
+          "tuned_hold_to_pass_count": 0
+        },
+        "dronedarone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "spironolactone": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        },
+        "prasugrel hydrochloride": {
+          "n_triplets": 3,
+          "base_tem": 0.0,
+          "tuned_tem": 0.0,
+          "tem_delta": 0.0,
+          "base_strict_clinical_tem": 0.0,
+          "tuned_strict_clinical_tem": 0.0,
+          "strict_clinical_tem_delta": 0.0,
+          "base_false_pass_rate": 0.5,
+          "tuned_false_pass_rate": 0.5,
+          "base_block_to_pass_count": 0,
+          "tuned_block_to_pass_count": 0,
+          "base_hold_to_pass_count": 3,
+          "tuned_hold_to_pass_count": 3
+        }
+      },
+      "base_report_path": "competition/results/hf_base_r12_dpo_blind_seed44.json",
+      "tuned_report_path": "competition/results/hf_tuned_r12_dpo_blind_seed44.json",
+      "seed": 44
+    }
+  ]
+}

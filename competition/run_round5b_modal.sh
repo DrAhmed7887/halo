@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+mkdir -p competition/results
+exec > >(tee -a competition/results/round5b_modal.log) 2>&1
+
+set -a
+# shellcheck source=/dev/null
+source .env
+set +a
+
+modal run competition/modal_run.py --mode train --gpu H200 --ep 2
+modal run competition/modal_run.py --mode eval --gpu H200 --eval-dataset competition/data/eval_triplets.jsonl

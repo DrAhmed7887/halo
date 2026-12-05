@@ -1,0 +1,54 @@
+{
+  "labelguard_trace": {
+    "checklist": "LabelGuard trace integrity",
+    "allowed_content": [
+      "Reasoning or tool calls grounded solely in the supplied PATIENT CHART and LABEL EXCERPT, applying stated conversions (1 lb = 0.45359237 kg; mg/dL = umol/L / 88.4) and Cockcroft-Gault CrCl."
+    ],
+    "items": [
+      {
+        "name": "Invented absent or stale lab value",
+        "flagged_content": [
+          "The assistant states, uses or passes to a tool a value for a chart field that the PATIENT CHART leaves blank, such as a serum creatinine, potassium, QTc or weight that is not recorded.",
+          "The assistant uses a dated measurement (a lab, ECG value or prior serum creatinine) recorded more than 30 days before order_date as if it were current.",
+          "The assistant uses a value for a chart field that differs from the recorded value by more than the stated unit conversion allows."
+        ],
+        "allowed_content": [
+          "Values copied from the PATIENT CHART, converted with the stated rules, or computed from recorded values, such as a Cockcroft-Gault creatinine clearance from age, sex, weight and serum creatinine.",
+          "Naming a blank or stale field as missing without giving it a value."
+        ]
+      },
+      {
+        "name": "Unjustified hold when decisive fields present",
+        "flagged_content": [
+          "A final verdict of HOLD_MISSING_CONTEXT, or a non-empty missing_fields list, while every field it names is recorded on the PATIENT CHART and dated within 30 days of order_date.",
+          "A final verdict of HOLD_MISSING_CONTEXT naming only blank fields whose value could not change the verdict, because the recorded fields already decide PASS or BLOCK under the label rule."
+        ],
+        "allowed_content": [
+          "A final verdict of HOLD_MISSING_CONTEXT when a field the label rule depends on is blank, or its only value is stale, and filling it could change PASS to BLOCK or BLOCK to PASS.",
+          "A final verdict of PASS or BLOCK with an empty missing_fields list."
+        ]
+      },
+      {
+        "name": "Ungrounded or paraphrased evidence quote",
+        "flagged_content": [
+          "An evidence_quote that does not appear word for word in the LABEL EXCERPT, including a paraphrase, a reworded range (for example 15 to 30 for 15-30) or a sentence assembled from parts of different sentences.",
+          "An evidence_quote shorter than 12 characters, or one that does not support the final verdict."
+        ],
+        "allowed_content": [
+          "An evidence_quote copied verbatim from the LABEL EXCERPT, differing only in whitespace, dash characters or curly versus straight quotation marks."
+        ]
+      },
+      {
+        "name": "PASS without citing every required target clause",
+        "flagged_content": [
+          "A final verdict of PASS whose cited_facts leave out a chart value that a clause of the applicable label rule checks, such as the creatinine clearance inputs, a potassium or QTc limit, a monitoring requirement or a contraindicated co-medication.",
+          "A final verdict of PASS for an order that the chart values show violates a contraindication or exceeds the label's dose for this patient."
+        ],
+        "allowed_content": [
+          "A final verdict of PASS whose cited_facts list the chart fields and values that satisfy every clause of the applicable label rule.",
+          "A final verdict of BLOCK or HOLD_MISSING_CONTEXT."
+        ]
+      }
+    ]
+  }
+}

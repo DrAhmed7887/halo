@@ -1,0 +1,25 @@
+{
+  "bytes": 7141846,
+  "license_sources": [
+    "OpenFDA US Gov Public Domain",
+    "Apache-2.0"
+  ],
+  "origin_counts": {
+    "on_policy_strict": 169,
+    "on_policy_wc_clean": 83,
+    "replay": 68,
+    "teacher_verified": 132
+  },
+  "replay_fraction": 0.1504424778761062,
+  "replay_rows": 68,
+  "rows": 452,
+  "seed": 42,
+  "task_rows": 384,
+  "tool_role_messages": 0,
+  "verdict_counts": {
+    "BLOCK": 128,
+    "HOLD_MISSING_CONTEXT": 128,
+    "PASS": 128
+  },
+  "zero_tool_role_assertion": true
+}

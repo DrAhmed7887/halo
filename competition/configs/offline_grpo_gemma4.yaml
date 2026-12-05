@@ -1,0 +1,85 @@
+# Offline GRPO — Gemma-4 26B-A4B as a label-grounded medication-order gate (Halo Competition, ft-gemma), EP=2, LoRA.
+# Rows: competition/score_and_project.py output (prompt / completions / rewards, assistant-only completions),
+# scored by competition/triplet_grader.py and the White Circle trace policies.
+# Launch: torchrun --nproc_per_node=2 scripts/training/grpo/offline.py competition/configs/offline_grpo_gemma4.yaml
+# (2x H100 or 2x H200; competition/modal_run.py --mode train runs it on Modal).
+# Every key below is declared by OfflineGRPOScriptArguments, OfflineGRPOConfig, ModelArguments or
+# ParallelismArguments (competition/tests/test_pipeline.py checks it).
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+attn_implementation: sdpa  # only viable backend (global_head_dim=512)
+moe_balancing: none        # Gemma4 has no aux-loss wiring and no bias-update support
+
+# --- Parallelism (EP=2 on 2 GPUs: one dispatch group, DP=2; the White Circle cookbook's Gemma 4 layout) ---
+# ep_size 2 is legal on one NVLink domain; EP=8 on 8 GPUs also works, with gradient_accumulation_steps=2.
+expert_parallel_size: 2
+bf16_optimizer: true
+
+# --- Dataset ---
+# Written by: python competition/score_and_project.py --rollouts <rollouts.jsonl> --out <this path>
+dataset:
+- competition/data/offline_grpo_r6_fix.jsonl
+test_size: 0.05
+tools_field: tools         # JSON string of the tool definitions, one per row
+
+# --- Offline GRPO ---
+loss_type: grpo
+advantage_method: quantile_norm
+best_completion_emphasis: auto
+kl_beta: 0.04              # the reference is the base with adapters disabled (PEFT), scored live
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+# --- Training ---
+seed: 42
+bf16: true
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 2.0
+gradient_accumulation_steps: 8    # 2 ranks x 1 x 8 = 16 completion rows per optimizer step
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true      # EP requires reentrant GC
+learning_rate: 2.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 15
+max_grad_norm: 1.0
+
+# --- Sequence Lengths ---
+max_prompt_length: 7168    # system + label excerpt + chart + tool turns (7168 + 1024 == 8192 cap)
+max_completion_length: 1024
+
+# --- Output ---
+output_dir: checkpoints/offline-grpo-gemma4-26b-a4b-medgate
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 25
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Generation Callback ---
+num_eval_examples: 10
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- PEFT (disabling the adapters gives the KL reference) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:       # attention only; expert projections need EP grouped adapters
+- q_proj
+- k_proj
+- v_proj
+- o_proj

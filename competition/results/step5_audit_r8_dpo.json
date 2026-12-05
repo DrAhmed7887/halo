@@ -1,0 +1,34 @@
+{
+  "bucket_counts": {
+    "quote_grounding_minimal_edit": 84,
+    "turn1_fresh_scr_tool": 80,
+    "turn1_stale_scr_hold": 80,
+    "turn2_block_vs_false_pass": 32,
+    "turn2_hold_fresh_scr": 28,
+    "turn2_pass_vs_false_block": 32
+  },
+  "bytes": 6398493,
+  "chosen_origin_counts": {
+    "minimal_quote_edit": 84,
+    "on_policy_strict": 18,
+    "on_policy_wc_clean": 62,
+    "teacher_clean_hold": 62,
+    "teacher_verified_block": 3,
+    "teacher_verified_t2_hold": 27,
+    "verified_fresh_tool_call": 80
+  },
+  "license_sources": [
+    "OpenFDA US Gov Public Domain",
+    "Apache-2.0"
+  ],
+  "rows": 336,
+  "seed": 42,
+  "verdict_counts": {
+    "BLOCK": 101,
+    "HOLD_MISSING_CONTEXT": 135,
+    "PASS": 100
+  },
+  "wc_clean_chosen_count": 62,
+  "wc_flagged_rejected_count": 20,
+  "zero_tool_role_assertion": true
+}

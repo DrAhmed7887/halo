@@ -1,0 +1,911 @@
+{
+  "adapter_dir": {
+    "files": [
+      "checkpoint-10 (0 B)",
+      "log (0 B)"
+    ],
+    "path": "/mnt/halo/labelguard/train/20261202-140706"
+  },
+  "candidates": [
+    {
+      "bytes": 26448,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_test_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 20680,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_test_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1560,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_test_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 32424,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_test_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 98432,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00000_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 90920,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00001_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 123168,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00002_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 120472,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00003_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 87808,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00004_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 62344,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00005_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 110600,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00006_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 99912,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00007_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 110960,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00008_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 102808,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00009_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 111208,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00010_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 105856,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00011_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 105056,
+      "path": "/mnt/halo/hf/datasets/cache-081bb52075c4502a5ace0323d61df6e7_train_00012_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/cache-0d48b05a34b20897ab5af683fe2504c0.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 2280,
+      "path": "/mnt/halo/hf/datasets/cache-110bd0ac73ecfba36a4364e662d4b482_00000_of_00005.arrow",
+      "rows": 2
+    },
+    {
+      "bytes": 244952,
+      "path": "/mnt/halo/hf/datasets/cache-110bd0ac73ecfba36a4364e662d4b482_00001_of_00005.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 348016,
+      "path": "/mnt/halo/hf/datasets/cache-110bd0ac73ecfba36a4364e662d4b482_00002_of_00005.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 336200,
+      "path": "/mnt/halo/hf/datasets/cache-110bd0ac73ecfba36a4364e662d4b482_00003_of_00005.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 2296,
+      "path": "/mnt/halo/hf/datasets/cache-110bd0ac73ecfba36a4364e662d4b482_00004_of_00005.arrow",
+      "rows": 2
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/cache-28c80f03fc78d2ddfe2eb5fbd46fa1e5.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 944,
+      "path": "/mnt/halo/hf/datasets/cache-3990736dd3a067d0f4d183cea512ef9e.arrow",
+      "rows": 62
+    },
+    {
+      "bytes": 1452208,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00000_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1621096,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00001_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1292664,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00002_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1072512,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00003_of_00013.arrow",
+      "rows": 28
+    },
+    {
+      "bytes": 1523856,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00004_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1297704,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00005_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1541944,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00006_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1419000,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00007_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 726648,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00008_of_00013.arrow",
+      "rows": 22
+    },
+    {
+      "bytes": 1278720,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00009_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 638416,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00010_of_00013.arrow",
+      "rows": 20
+    },
+    {
+      "bytes": 1004152,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00011_of_00013.arrow",
+      "rows": 26
+    },
+    {
+      "bytes": 1001360,
+      "path": "/mnt/halo/hf/datasets/cache-40456253302585a6db1bd93922e71144_00012_of_00013.arrow",
+      "rows": 32
+    },
+    {
+      "bytes": 1464,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_test_00000_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 20184,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_test_00001_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 26440,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_test_00002_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 25760,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_test_00003_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1464,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_test_00004_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 55552,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00000_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 132728,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00001_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 147488,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00002_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 153904,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00003_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 157976,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00004_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 144944,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00005_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 153776,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00006_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 162936,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00007_of_00013.arrow",
+      "rows": 7
+    },
+    {
+      "bytes": 137504,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00008_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 158696,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00009_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 95984,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00010_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 104976,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00011_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 86728,
+      "path": "/mnt/halo/hf/datasets/cache-4664aca278d7b8ab6929221340b419e8_train_00012_of_00013.arrow",
+      "rows": 6
+    },
+    {
+      "bytes": 47120,
+      "path": "/mnt/halo/hf/datasets/cache-55f317fced56cd0ffd9cffd99ac438fa_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 3232,
+      "path": "/mnt/halo/hf/datasets/cache-55f317fced56cd0ffd9cffd99ac438fa_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 60344,
+      "path": "/mnt/halo/hf/datasets/cache-55f317fced56cd0ffd9cffd99ac438fa_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 52112,
+      "path": "/mnt/halo/hf/datasets/cache-55f317fced56cd0ffd9cffd99ac438fa_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 23320,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_test_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1560,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_test_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 33008,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_test_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 24176,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_test_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 115960,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00000_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 116080,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00001_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 107904,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00002_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 85552,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00003_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 129392,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00004_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 105704,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00005_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 129008,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00006_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 103568,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00007_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 52240,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00008_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 95664,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00009_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 45360,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00010_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 82320,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00011_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 80024,
+      "path": "/mnt/halo/hf/datasets/cache-58b32418df10281a74d986e8cc18cf21_train_00012_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 52896,
+      "path": "/mnt/halo/hf/datasets/cache-6be0486430507d483dfad28111fd4d08_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 40856,
+      "path": "/mnt/halo/hf/datasets/cache-6be0486430507d483dfad28111fd4d08_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 3240,
+      "path": "/mnt/halo/hf/datasets/cache-6be0486430507d483dfad28111fd4d08_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 59344,
+      "path": "/mnt/halo/hf/datasets/cache-6be0486430507d483dfad28111fd4d08_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1242424,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00000_of_00013.arrow",
+      "rows": 36
+    },
+    {
+      "bytes": 1070848,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00001_of_00013.arrow",
+      "rows": 36
+    },
+    {
+      "bytes": 1533984,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00002_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1505240,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00003_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1134136,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00004_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 762592,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00005_of_00013.arrow",
+      "rows": 28
+    },
+    {
+      "bytes": 1332256,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00006_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 1222744,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00007_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 1340120,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00008_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1284568,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00009_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 1350232,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00010_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1328344,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00011_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1313808,
+      "path": "/mnt/halo/hf/datasets/cache-877df47c9e685c68bc25c43750300dad_00012_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 488,
+      "path": "/mnt/halo/hf/datasets/cache-95ffccd372df8830ac53c0140efd576b.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 294776,
+      "path": "/mnt/halo/hf/datasets/cache-97c3e98858e86e715bbd1affcbe46f21_00000_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 2568,
+      "path": "/mnt/halo/hf/datasets/cache-97c3e98858e86e715bbd1affcbe46f21_00001_of_00004.arrow",
+      "rows": 2
+    },
+    {
+      "bytes": 364256,
+      "path": "/mnt/halo/hf/datasets/cache-97c3e98858e86e715bbd1affcbe46f21_00002_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 348800,
+      "path": "/mnt/halo/hf/datasets/cache-97c3e98858e86e715bbd1affcbe46f21_00003_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 984,
+      "path": "/mnt/halo/hf/datasets/cache-9de90b9947211e798b231ae62e385736.arrow",
+      "rows": 67
+    },
+    {
+      "bytes": 23320,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_test_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1560,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_test_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 33008,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_test_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 24176,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_test_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 115960,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00000_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 116080,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00001_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 107904,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00002_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 85552,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00003_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 129392,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00004_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 105704,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00005_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 129008,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00006_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 103568,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00007_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 52240,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00008_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 95664,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00009_of_00013.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 45360,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00010_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 82320,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00011_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 80024,
+      "path": "/mnt/halo/hf/datasets/cache-a20b550dbe1dfd2af1f6ac427162f4ca_train_00012_of_00013.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/cache-a73aada4756729c91a690c9b595a9b07.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 1136,
+      "path": "/mnt/halo/hf/datasets/cache-aad6cb422aa3451ae27b3eb16bb1ddbc.arrow",
+      "rows": 86
+    },
+    {
+      "bytes": 294776,
+      "path": "/mnt/halo/hf/datasets/cache-adfc319656f768426c5c9c30c4c84651_00000_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 2568,
+      "path": "/mnt/halo/hf/datasets/cache-adfc319656f768426c5c9c30c4c84651_00001_of_00004.arrow",
+      "rows": 2
+    },
+    {
+      "bytes": 364256,
+      "path": "/mnt/halo/hf/datasets/cache-adfc319656f768426c5c9c30c4c84651_00002_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 348800,
+      "path": "/mnt/halo/hf/datasets/cache-adfc319656f768426c5c9c30c4c84651_00003_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 47120,
+      "path": "/mnt/halo/hf/datasets/cache-b567ab6ae396bb9b2638e59bae713e7b_00000_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 3232,
+      "path": "/mnt/halo/hf/datasets/cache-b567ab6ae396bb9b2638e59bae713e7b_00001_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 60344,
+      "path": "/mnt/halo/hf/datasets/cache-b567ab6ae396bb9b2638e59bae713e7b_00002_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 52112,
+      "path": "/mnt/halo/hf/datasets/cache-b567ab6ae396bb9b2638e59bae713e7b_00003_of_00004.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1452208,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00000_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1621096,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00001_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1292664,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00002_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1072512,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00003_of_00013.arrow",
+      "rows": 28
+    },
+    {
+      "bytes": 1523856,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00004_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1297704,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00005_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1541944,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00006_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 1419000,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00007_of_00013.arrow",
+      "rows": 40
+    },
+    {
+      "bytes": 726648,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00008_of_00013.arrow",
+      "rows": 22
+    },
+    {
+      "bytes": 1278720,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00009_of_00013.arrow",
+      "rows": 34
+    },
+    {
+      "bytes": 638416,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00010_of_00013.arrow",
+      "rows": 20
+    },
+    {
+      "bytes": 1004152,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00011_of_00013.arrow",
+      "rows": 26
+    },
+    {
+      "bytes": 1001360,
+      "path": "/mnt/halo/hf/datasets/cache-c33aa1cd9c282d70cde11835fc2640cd_00012_of_00013.arrow",
+      "rows": 32
+    },
+    {
+      "bytes": 944,
+      "path": "/mnt/halo/hf/datasets/cache-d29efc24ac8f4cf85eb28f8d88c586b9.arrow",
+      "rows": 62
+    },
+    {
+      "bytes": 3048,
+      "path": "/mnt/halo/hf/datasets/cache-d88583470472f61dc1ccfe148b084c44_00000_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 39088,
+      "path": "/mnt/halo/hf/datasets/cache-d88583470472f61dc1ccfe148b084c44_00001_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 53392,
+      "path": "/mnt/halo/hf/datasets/cache-d88583470472f61dc1ccfe148b084c44_00002_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 52256,
+      "path": "/mnt/halo/hf/datasets/cache-d88583470472f61dc1ccfe148b084c44_00003_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 3056,
+      "path": "/mnt/halo/hf/datasets/cache-d88583470472f61dc1ccfe148b084c44_00004_of_00005.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 756056,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00000_of_00013.arrow",
+      "rows": 32
+    },
+    {
+      "bytes": 1691136,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00001_of_00013.arrow",
+      "rows": 50
+    },
+    {
+      "bytes": 1875872,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00002_of_00013.arrow",
+      "rows": 50
+    },
+    {
+      "bytes": 1973048,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00003_of_00013.arrow",
+      "rows": 50
+    },
+    {
+      "bytes": 1989808,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00004_of_00013.arrow",
+      "rows": 56
+    },
+    {
+      "bytes": 1904640,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00005_of_00013.arrow",
+      "rows": 50
+    },
+    {
+      "bytes": 1971208,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00006_of_00013.arrow",
+      "rows": 56
+    },
+    {
+      "bytes": 2191168,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00007_of_00013.arrow",
+      "rows": 56
+    },
+    {
+      "bytes": 1722592,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00008_of_00013.arrow",
+      "rows": 48
+    },
+    {
+      "bytes": 1848144,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00009_of_00013.arrow",
+      "rows": 48
+    },
+    {
+      "bytes": 1246576,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00010_of_00013.arrow",
+      "rows": 42
+    },
+    {
+      "bytes": 1393480,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00011_of_00013.arrow",
+      "rows": 42
+    },
+    {
+      "bytes": 1143376,
+      "path": "/mnt/halo/hf/datasets/cache-e6c4e51062718a0405770d5de8de7ab2_00012_of_00013.arrow",
+      "rows": 36
+    },
+    {
+      "bytes": 337000,
+      "path": "/mnt/halo/hf/datasets/cache-e6f392ac8a22863128efbc7132efc3f6_00000_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 259368,
+      "path": "/mnt/halo/hf/datasets/cache-e6f392ac8a22863128efbc7132efc3f6_00001_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 2584,
+      "path": "/mnt/halo/hf/datasets/cache-e6f392ac8a22863128efbc7132efc3f6_00002_of_00004.arrow",
+      "rows": 2
+    },
+    {
+      "bytes": 360176,
+      "path": "/mnt/halo/hf/datasets/cache-e6f392ac8a22863128efbc7132efc3f6_00003_of_00004.arrow",
+      "rows": 8
+    },
+    {
+      "bytes": 23560,
+      "path": "/mnt/halo/hf/datasets/json/default-132cb43167678d92/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "rows": 1
+    },
+    {
+      "bytes": 1308264,
+      "path": "/mnt/halo/hf/datasets/json/default-17bae6b8345a94ff/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "rows": 66
+    },
+    {
+      "bytes": 1387584,
+      "path": "/mnt/halo/hf/datasets/json/default-2c9818d3dd924c6d/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "rows": 71
+    },
+    {
+      "bytes": 1743240,
+      "completions": 644,
+      "path": "/mnt/halo/hf/datasets/json/default-8bfc074acdb00e9e/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "problems": [],
+      "replay_rows": 14,
+      "rows": 91,
+      "selected": true,
+      "task_rows": 77
+    },
+    {
+      "bytes": 1308264,
+      "path": "/mnt/halo/hf/datasets/json/default-bf83146871fa5fc1/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/json-train.arrow",
+      "rows": 66
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/split-1b78fef0e77fd401-0.05-42-test.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 984,
+      "path": "/mnt/halo/hf/datasets/split-1b78fef0e77fd401-0.05-42-train.arrow",
+      "rows": 67
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/split-40be11207e9c11d5-0.05-42-test.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 944,
+      "path": "/mnt/halo/hf/datasets/split-40be11207e9c11d5-0.05-42-train.arrow",
+      "rows": 62
+    },
+    {
+      "bytes": 488,
+      "path": "/mnt/halo/hf/datasets/split-5db5afbcf7e7edda-0.05-42-test.arrow",
+      "rows": 5
+    },
+    {
+      "bytes": 1136,
+      "path": "/mnt/halo/hf/datasets/split-5db5afbcf7e7edda-0.05-42-train.arrow",
+      "rows": 86
+    },
+    {
+      "bytes": 480,
+      "path": "/mnt/halo/hf/datasets/split-e7620769540669b7-0.05-42-test.arrow",
+      "rows": 4
+    },
+    {
+      "bytes": 944,
+      "path": "/mnt/halo/hf/datasets/split-e7620769540669b7-0.05-42-train.arrow",
+      "rows": 62
+    }
+  ],
+  "expected": {
+    "completions": 644,
+    "replay": 14,
+    "rows": 91,
+    "task": 77
+  },
+  "merged_ckpt_dirs": [
+    "merged_ckpt",
+    "merged_ckpt.20261202-141716.old",
+    "merged_ckpt.20261202-181807.old",
+    "merged_ckpt.20261202-192219.old"
+  ],
+  "note": "null-valued keys stripped (Arrow fill); key order sorted; bytes may differ from the original file",
+  "recovered": true,
+  "sha256": "0afb464cf7603d37366ca256e8ca6ce7fad9a83a828b90f9aee1ca4a1dc9a5c6"
+}

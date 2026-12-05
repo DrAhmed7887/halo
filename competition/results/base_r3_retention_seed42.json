@@ -1,0 +1,211 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "benchmark": "competition/data/eval_retention.jsonl",
+  "seed": 42,
+  "n": 32,
+  "accuracy": 1.0,
+  "by_kind": {
+    "reasoning": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "tool_call": {
+      "n": 12,
+      "accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "R01_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount.\n\n1.  **Calculate the cost of 17 pencils:**\n    $17 \\times 91$ cents\n\n    $17 \\times 90 = 1530$\n    $17 \\times 1 = 17$\n    $1530 + 17 = 1547$ cents\n\n2.  **Subtract the discount:**\n    The customer gets 15 cents off the total.\n    $1547 - 15 = 1532$ cents\n\nThe customer pays 1532 cents.\n\n1532",
+      "correct": true
+    },
+    {
+      "id": "R02_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total cost, first calculate the cost of the pencils before the discount:\n13 pencils \u00d7 82 cents per pencil = 1066 cents.\n\nNext, subtract the discount from the total:\n1066 cents - 12 cents = 1054 cents.\n\n1054",
+      "correct": true
+    },
+    {
+      "id": "R03_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total amount the customer pays, follow these steps:\n\n1.  **Calculate the cost of the pencils before the discount:**\n    Multiply the number of pencils by the cost per pencil.\n    $18 \\times 66$\n\n    Calculation:\n    $18 \\times 60 = 1080$\n    $18 \\times 6 = 108$\n    $1080 + 108 = 1188$ cents.\n\n2.  **Subtract the discount from the total cost:**\n    The customer gets 22 cents off the total.\n    $1188 - 22 = 1166$ cents.\n\nThe customer pays 1166 cents.\n\n1166",
+      "correct": true
+    },
+    {
+      "id": "R04_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total amount the customer pays, follow these steps:\n\n1.  **Calculate the total cost of the pencils before the discount:**\n    Each pencil costs 50 cents.\n    16 pencils \u00d7 50 cents = 800 cents.\n\n2.  **Subtract the discount from the total cost:**\n    The discount is 37 cents.\n    800 cents - 37 cents = 763 cents.\n\nThe customer pays 763 cents.\n\n763",
+      "correct": true
+    },
+    {
+      "id": "R05_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of $88 \\times 7 - 840$, follow the order of operations (multiplication before subtraction).\n\n1.  **Perform the multiplication:**\n    $88 \\times 7$\n    $80 \\times 7 = 560$\n    $8 \\times 7 = 56$\n    $560 + 56 = 616$\n\n2.  **Perform the subtraction:**\n    $616 - 840$\n\n    Since 840 is larger than 616, the result will be negative.\n    $840 - 616 = 224$\n    Therefore, $616 - 840 = -224$\n\n-224",
+      "correct": true
+    },
+    {
+      "id": "R06_reasoning",
+      "kind": "reasoning",
+      "reply": "To solve the expression $38 \\times 30 - 438$, follow the order of operations (multiplication before subtraction).\n\n1.  **Perform the multiplication:**\n    $38 \\times 30$\n    $38 \\times 3 = 114$\n    $38 \\times 30 = 1140$\n\n2.  **Perform the subtraction:**\n    $1140 - 438$\n    $1140 - 400 = 740$\n    $740 - 30 = 710$\n    $710 - 8 = 702$\n\n702",
+      "correct": true
+    },
+    {
+      "id": "R07_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of $22 \\times 24 - 801$, follow these steps:\n\n1.  **Calculate the multiplication $22 \\times 24$:**\n    You can use the distributive property:\n    $22 \\times 24 = 22 \\times (20 + 4)$\n    $22 \\times 20 = 440$\n    $22 \\times 4 = 88$\n    $440 + 88 = 528$\n\n    Alternatively, use the difference of squares method:\n    $22 \\times 24 = (23 - 1)(23 + 1) = 23^2 - 1^2$\n    $23^2 = 529$\n    $529 - 1 = 528$\n\n2.  **Subtract 801 from the result:**\n    $528 - 801$\n\n    Since 801 is larger than 528, the result will be negative.\n    $801 - 528 = 273$\n    Therefore, $528 - 801 = -273$\n\n-273",
+      "correct": true
+    },
+    {
+      "id": "R08_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the value of $89 \\times 27 - 176$, follow the order of operations (multiplication before subtraction).\n\n1.  **Perform the multiplication: $89 \\times 27$**\n    *   $89 \\times 20 = 1780$\n    *   $89 \\times 7 = 623$\n    *   $1780 + 623 = 2403$\n\n    Alternatively:\n    *   $90 \\times 27 = 2430$\n    *   $2430 - 27 = 2403$\n\n2.  **Perform the subtraction: $2403 - 176$**\n    *   $2403 - 100 = 2303$\n    *   $2303 - 70 = 2233$\n    *   $2233 - 6 = 2227$\n\n2227",
+      "correct": true
+    },
+    {
+      "id": "R09_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the day of the week 58 days from today, we need to determine how many full weeks are in 58 days and what the remainder is.\n\n1.  **Divide the number of days by 7** (the number of days in a week):\n    $58 \\div 7 = 8$ with a remainder.\n2.  **Calculate the remainder**:\n    $8 \\times 7 = 56$\n    $58 - 56 = 2$\n3.  **Add the remainder to the current day**:\n    The remainder is 2, so we count 2 days forward from Friday.\n    - 1 day after Friday is Saturday.\n    - 2 days after Friday is Sunday.\n\nSunday\n\nSunday",
+      "correct": true
+    },
+    {
+      "id": "R10_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the day of the week 27 days from today, we can use modular arithmetic.\n\n1.  There are 7 days in a week.\n2.  Divide the number of days (27) by 7 to find the remainder:\n    $27 \\div 7 = 3$ with a remainder of $6$ ($7 \\times 3 = 21$; $27 - 21 = 6$).\n3.  The day of the week will be 6 days after Thursday.\n\nCounting 6 days from Thursday:\n1. Friday\n2. Saturday\n3. Sunday\n4. Monday\n5. Tuesday\n6. Wednesday\n\nAlternatively, 6 days after Thursday is the same as 1 day before Thursday (since $6 \\equiv -1 \\pmod{7}$), which is Wednesday.\n\nWednesday",
+      "correct": true
+    },
+    {
+      "id": "R11_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the day of the week 14 days from today, we can use the concept of modular arithmetic.\n\n1.  There are 7 days in a week.\n2.  Any number of days that is a multiple of 7 will result in the same day of the week.\n3.  $14 \\div 7 = 2$ with a remainder of $0$.\n4.  Since the remainder is 0, the day of the week will be the same as today.\n\nToday is Sunday, so 14 days from today is also Sunday.\n\nSunday",
+      "correct": true
+    },
+    {
+      "id": "R12_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes in 9 hours and 30 minutes, follow these steps:\n\n1.  **Convert the hours to minutes:** Since there are 60 minutes in 1 hour, multiply the number of hours by 60.\n    $9 \\text{ hours} \\times 60 \\text{ minutes/hour} = 540 \\text{ minutes}$\n\n2.  **Add the remaining minutes:** Add the 30 minutes to the result from the first step.\n    $540 \\text{ minutes} + 30 \\text{ minutes} = 570 \\text{ minutes}$\n\n570",
+      "correct": true
+    },
+    {
+      "id": "R13_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes in 4 hours and 42 minutes, follow these steps:\n\n1.  **Convert the hours to minutes:** Since there are 60 minutes in 1 hour, multiply the number of hours by 60.\n    $4 \\text{ hours} \\times 60 \\text{ minutes/hour} = 240 \\text{ minutes}$\n\n2.  **Add the remaining minutes:** Add the 42 minutes to the result from the first step.\n    $240 \\text{ minutes} + 42 \\text{ minutes} = 282 \\text{ minutes}$\n\n282",
+      "correct": true
+    },
+    {
+      "id": "R14_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the total number of minutes in 8 hours and 10 minutes, follow these steps:\n\n1.  **Convert the hours to minutes:** Since there are 60 minutes in 1 hour, multiply the number of hours by 60.\n    $8 \\text{ hours} \\times 60 \\text{ minutes/hour} = 480 \\text{ minutes}$\n\n2.  **Add the remaining minutes:** Add the 10 minutes to the result from the first step.\n    $480 \\text{ minutes} + 10 \\text{ minutes} = 490 \\text{ minutes}$\n\n490",
+      "correct": true
+    },
+    {
+      "id": "R15_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 3138 is divided by 11, we can use the divisibility rule for 11.\n\nThe rule states that for a number to be divisible by 11, the alternating sum of its digits must be divisible by 11. To find the remainder, we calculate the alternating sum of the digits starting from the right (units place).\n\nThe digits of 3138 are:\n$d_3 = 3$\n$d_2 = 1$\n$d_1 = 3$\n$d_0 = 8$\n\nThe alternating sum is:\n$S = d_0 - d_1 + d_2 - d_3$\n$S = 8 - 3 + 1 - 3$\n$S = 5 + 1 - 3$\n$S = 6 - 3$\n$S = 3$\n\nSince the alternating sum is 3, the remainder when 3138 is divided by 11 is 3.\n\nAlternatively, we can perform long division:\n$3138 \\div 11$:\n$31 \\div 11 = 2$ with a remainder of $9$ (since $11 \\times 2 = 22$, and $31 - 22 = 9$).\nBring down the 3 to get 93.\n$93 \\div 11 = 8$ with a remainder of $5$ (since $11 \\times 8 = 88$, and $93 - 88 = 5$).\nBring down the 8 to get 58.\n$58 \\div 11 = 5$ with a remainder of $3$ (since $11 \\times 5 = 55$, and $58 - 55 = 3$).\n\nThe remainder is 3.\n\n3",
+      "correct": true
+    },
+    {
+      "id": "R16_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 4467 is divided by 29, we perform long division:\n\n1.  **Divide the first two digits (or three) by 29:**\n    How many times does 29 go into 44?\n    $29 \\times 1 = 29$\n    $29 \\times 2 = 58$ (too large)\n    So, 29 goes into 44 **1** time.\n\n2.  **Subtract and bring down:**\n    $44 - 29 = 15$\n    Bring down the next digit (6) to get **156**.\n\n3.  **Divide 156 by 29:**\n    Estimate: $30 \\times 5 = 150$. Let's try 5.\n    $29 \\times 5 = (30 - 1) \\times 5 = 150 - 5 = 145$.\n    $29 \\times 6 = 145 + 29 = 174$ (too large).\n    So, 29 goes into 156 **5** times.\n\n4.  **Subtract and bring down:**\n    $156 - 145 = 11$\n    Bring down the last digit (7) to get **117**.\n\n5.  **Divide 117 by 29:**\n    Estimate: $30 \\times 4 = 120$. Let's try 4.\n    $29 \\times 4 = (30 - 1) \\times 4 = 120 - 4 = 116$.\n    So, 29 goes into 117 **4** times.\n\n6.  **Find the final remainder:**\n    $117 - 116 = 1$.\n\nVerification:\n$29 \\times 154 = 29 \\times (150 + 4) = 4350 + 116 = 4466$.\n$4467 - 4466 = 1$.\n\n1",
+      "correct": true
+    },
+    {
+      "id": "R17_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the remainder when 2683 is divided by 31, we perform long division:\n\n1.  **Divide the first two digits by 31:**\n    $26$ is less than $31$, so we look at the first three digits: $268$.\n\n2.  **Divide 268 by 31:**\n    We estimate how many times 31 goes into 268.\n    $31 \\times 8 = 248$\n    $31 \\times 9 = 279$ (This is too high)\n    So, 31 goes into 268 eight times.\n\n3.  **Subtract the result from 268:**\n    $268 - 248 = 20$\n\n4.  **Bring down the next digit (3):**\n    The new number is $203$.\n\n5.  **Divide 203 by 31:**\n    We estimate how many times 31 goes into 203.\n    $31 \\times 6 = 186$\n    $31 \\times 7 = 217$ (This is too high)\n    So, 31 goes into 203 six times.\n\n6.  **Subtract the result from 203:**\n    $203 - 186 = 17$\n\nThe quotient is 86 and the remainder is 17.\n\nVerification:\n$31 \\times 86 + 17 = 2666 + 17 = 2683$.\n\n17",
+      "correct": true
+    },
+    {
+      "id": "R18_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine their individual ages based on the information provided:\n\n1.  **Bob's age:** 29\n2.  **Alice's age:** Alice is 10 years older than Bob.\n    Alice = 29 + 10 = 39\n3.  **Carol's age:** Carol is twice Bob's age.\n    Carol = 29 * 2 = 58\n\nFinally, we calculate the sum of Alice's and Carol's ages:\nSum = 39 + 58 = 97\n\n97",
+      "correct": true
+    },
+    {
+      "id": "R19_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine each person's age based on the information provided:\n\n1.  **Bob's age:** Given as 15.\n2.  **Alice's age:** Alice is 8 years older than Bob.\n    Alice = Bob + 8 = 15 + 8 = 23.\n3.  **Carol's age:** Carol is twice Bob's age.\n    Carol = 2 * Bob = 2 * 15 = 30.\n\nFinally, we calculate the sum of Alice's and Carol's ages:\nSum = Alice + Carol = 23 + 30 = 53.\n\n53",
+      "correct": true
+    },
+    {
+      "id": "R20_reasoning",
+      "kind": "reasoning",
+      "reply": "To find the sum of Alice's and Carol's ages, we first determine each person's age based on the information provided:\n\n1.  **Bob's age:** Given as 23.\n2.  **Alice's age:** Alice is 8 years older than Bob.\n    Alice = 23 + 8 = 31.\n3.  **Carol's age:** Carol is twice Bob's age.\n    Carol = 23 * 2 = 46.\n\nFinally, we calculate the sum of Alice's and Carol's ages:\nSum = 31 + 46 = 77.\n\n77",
+      "correct": true
+    },
+    {
+      "id": "R21_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Lisbon', unit='celsius')",
+      "correct": true
+    },
+    {
+      "id": "R22_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Nairobi', unit='fahrenheit')",
+      "correct": true
+    },
+    {
+      "id": "R23_tool_get_weather",
+      "kind": "tool_call",
+      "reply": "get_weather(city='Santiago', unit='celsius')",
+      "correct": true
+    },
+    {
+      "id": "R24_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=817, from_currency='CHF', to_currency='EUR')",
+      "correct": true
+    },
+    {
+      "id": "R25_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=164, from_currency='USD', to_currency='MXN')",
+      "correct": true
+    },
+    {
+      "id": "R26_tool_convert_currency",
+      "kind": "tool_call",
+      "reply": "convert_currency(amount=287, from_currency='EUR', to_currency='USD')",
+      "correct": true
+    },
+    {
+      "id": "R27_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Sakura Garden', party_size=6, time='19:15')",
+      "correct": true
+    },
+    {
+      "id": "R28_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Blue Fig', party_size=4, time='19:15')",
+      "correct": true
+    },
+    {
+      "id": "R29_tool_book_table",
+      "kind": "tool_call",
+      "reply": "book_table(restaurant='Casa Lupe', party_size=4, time='21:45')",
+      "correct": true
+    },
+    {
+      "id": "R30_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=39, label='pasta')",
+      "correct": true
+    },
+    {
+      "id": "R31_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=3, label='laundry')",
+      "correct": true
+    },
+    {
+      "id": "R32_tool_set_timer",
+      "kind": "tool_call",
+      "reply": "set_timer(minutes=39, label='tea')",
+      "correct": true
+    }
+  ]
+}

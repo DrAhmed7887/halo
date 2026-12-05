@@ -1,0 +1,56 @@
+{
+  "bucket_counts": {
+    "table_contiguous_quote_contrast": 116,
+    "turn1_fresh_scr_tool": 64,
+    "turn1_stale_scr_hold": 80,
+    "turn2_block_vs_false_pass": 36,
+    "turn2_hold_fresh_scr": 48,
+    "turn2_pass_vs_false_block": 36
+  },
+  "bytes": 6941476,
+  "chosen_origin_counts": {
+    "minimal_contiguous_quote_edit": 28,
+    "on_policy_strict": 37,
+    "on_policy_strict_col_span": 31,
+    "on_policy_wc_clean": 54,
+    "on_policy_wc_clean_col_span": 10,
+    "sibling_on_policy_strict": 1,
+    "sibling_on_policy_wc_clean": 23,
+    "teacher_clean_hold": 59,
+    "teacher_col_span": 23,
+    "teacher_verified_block": 3,
+    "teacher_verified_t2_hold": 47,
+    "verified_fresh_tool_call": 64
+  },
+  "license_sources": [
+    "OpenFDA US Gov Public Domain",
+    "Apache-2.0"
+  ],
+  "rejected_kind_counts": {
+    "column_skipped_no_pipe_table_quote": 32,
+    "column_skipped_pipe_table_quote": 32,
+    "false_two_key_hold_fresh_scr": 32,
+    "on_policy_block_as_pass": 22,
+    "on_policy_elided_or_ungrounded_quote": 52,
+    "on_policy_pass_as_block": 20,
+    "on_policy_stale_tool_call": 22,
+    "on_policy_t2_hold_miss": 48,
+    "on_policy_two_key_hold": 9,
+    "premature_fenced_verdict_no_tool": 32,
+    "stale_prior_scr_tool_call": 28,
+    "two_key_truncated_hold": 21,
+    "wrong_column_block_as_pass": 14,
+    "wrong_column_pass_as_block": 16
+  },
+  "rows": 380,
+  "seed": 42,
+  "state_faithful_clean_five_key_non_tool_chosen": true,
+  "verdict_counts": {
+    "BLOCK": 112,
+    "HOLD_MISSING_CONTEXT": 153,
+    "PASS": 115
+  },
+  "wc_clean_chosen_count": 87,
+  "wc_flagged_rejected_count": 3,
+  "zero_tool_role_assertion": true
+}

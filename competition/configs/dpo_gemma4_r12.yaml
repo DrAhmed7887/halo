@@ -1,0 +1,65 @@
+# LabelGuard Round 12 (r12_dpo): Round 9 real-rollout distribution + Round 11 prefix/quote hygiene on Gemma-4 26B-A4B.
+# Launch: torchrun --nproc_per_node=2 scripts/training/preference/dpo.py competition/configs/dpo_gemma4_r12.yaml --expert_parallel_size=2
+
+# --- Model & Aligned Template ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: competition/configs/gemma4_thinking_off_train.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Parallelism ---
+expert_parallel_size: 2
+
+# --- Dataset (built deterministically from train_triplets + R6 rollouts; zero eval overlap) ---
+dataset:
+- competition/data/dpo_r12.jsonl
+test_size: 0.05
+
+# --- DPO Hyperparameters ---
+beta: 0.1
+loss_type: sigmoid
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 2
+learning_rate: 2.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 8
+bf16: true
+bf16_optimizer: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Sequence Lengths ---
+max_length: 8192
+
+# --- Checkpointing & Eval ---
+output_dir: checkpoints/labelguard-gemma4-26b-a4b-r12-dpo
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+eval_strategy: epoch
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+seed: 42
+dataloader_num_workers: 2
+
+# --- Tokens ---
+pad_token: <pad>
+
+# --- PEFT (adapter-disabled base is the implicit KL reference) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj

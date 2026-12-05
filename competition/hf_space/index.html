@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabelGuard: Does the order pass this specific FDA label check?</title>
+<meta name="description" content="LabelGuard checks whether a medication order passes a specific FDA label rule on a fixed 25-field patient chart. Gemma 4 post-trained with Halo DPO (r12_dpo), White Circle Halo Competition ft-gemma track.">
+<style>
+:root {
+  --ink: #0f172a;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --sunk: #f1f5f9;
+  --line: #e2e8f0;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --pass: #047857; --pass-bg: #ecfdf5;
+  --block: #b91c1c; --block-bg: #fef2f2;
+  --hold: #b45309; --hold-bg: #fffbeb;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --text-sm: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.5rem;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text-body)/1.55 var(--sans); }
+a { color: var(--accent); text-underline-offset: 2px; }
+code, pre, .mono { font-family: var(--mono); font-size: var(--text-sm); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1240px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; }
+.wordmark { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.wordmark span { color: var(--accent); }
+nav.links { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: var(--text-sm); }
+nav.links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+nav.links a:hover { color: var(--ink); }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+.hero { text-align: center; padding: 1.75rem 0 1.25rem; }
+.hero h1 { font-size: clamp(1.75rem, 6vw, 3.5rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800; margin: 0 auto 0.8rem; max-width: 24ch; }
+.hero .stake { max-width: 62ch; margin: 0 auto 1rem; color: var(--muted); }
+.hero .stake strong { color: var(--ink); font-weight: 600; }
+.built { font-size: var(--text-sm); color: var(--muted); margin: 0 auto; max-width: 90ch; }
+.built code { color: var(--ink); background: var(--sunk); padding: 0.05rem 0.35rem; border-radius: 4px; }
+.status { display: inline-block; margin-top: 0.6rem; font-size: var(--text-sm); font-weight: 600; color: var(--hold); background: var(--hold-bg); border: 1px solid #fcd34d; padding: 0.25rem 0.75rem; border-radius: 999px; }
+
+/* Workbench */
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.18); overflow: hidden; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--sunk); }
+.group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.group-label { font-size: var(--text-sm); color: var(--muted); font-weight: 600; margin-right: 0.15rem; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.seg button, .toggle { font: 600 var(--text-sm)/1.2 var(--sans); color: var(--muted); background: transparent; border: 0; padding: 0.5rem 0.8rem; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg button small { display: block; font-weight: 400; opacity: 0.8; font-size: var(--text-sm); }
+.toggle { border: 1px dashed #94a3b8; border-radius: 8px; background: var(--surface); }
+.toggle[aria-pressed="true"] { border-style: solid; border-color: var(--block); color: var(--block); background: var(--block-bg); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+.pane { padding: 1.1rem 1.25rem 1.3rem; min-width: 0; }
+.pane + .pane { border-left: 1px solid var(--line); }
+.pane h3 { margin: 0 0 0.6rem; font-size: var(--text-body); font-weight: 700; letter-spacing: -0.01em; }
+.pane h3 .sub { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+.note { font-size: var(--text-sm); color: var(--muted); margin: 0.5rem 0 0; }
+
+.chart { margin: 0; font-family: var(--mono); font-size: var(--text-sm); line-height: 1.5; }
+.chart div { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0.6rem; padding: 0.05rem 0.4rem; border-radius: 4px; }
+.chart dt { color: var(--muted); overflow-wrap: anywhere; }
+.chart dd { margin: 0; overflow-wrap: anywhere; }
+.chart .blank dd { color: #94a3b8; }
+.chart .hot { background: var(--hold-bg); box-shadow: inset 3px 0 0 var(--hold); }
+.chart .broke { background: var(--block-bg); box-shadow: inset 3px 0 0 var(--block); }
+
+blockquote.quote { margin: 0 0 0.6rem; padding: 0.7rem 0.9rem; background: var(--sunk); border-left: 3px solid var(--ink); border-radius: 0 6px 6px 0; font-size: var(--text-body); }
+.source { font-size: var(--text-sm); color: var(--muted); margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+details.excerpt summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--accent); }
+details.excerpt pre { max-height: 18rem; overflow: auto; white-space: pre-wrap; background: var(--sunk); padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0 0; }
+mark { background: #fde68a; color: var(--ink); }
+ol.steps { margin: 0; padding-left: 1.2rem; font-size: var(--text-sm); }
+ol.steps li { margin: 0.25rem 0; }
+ol.steps code { overflow-wrap: anywhere; }
+.trap { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border: 1px solid #fecaca; background: var(--block-bg); border-radius: 6px; font-size: var(--text-sm); }
+.trap strong { color: var(--block); }
+
+.verdict { display: inline-flex; align-items: center; gap: 0.4rem; font: 700 var(--text-sm)/1 var(--mono); padding: 0.4rem 0.65rem; border-radius: 6px; border: 1px solid currentColor; }
+.v-PASS { color: var(--pass); background: var(--pass-bg); }
+.v-BLOCK { color: var(--block); background: var(--block-bg); }
+.v-HOLD_MISSING_CONTEXT { color: var(--hold); background: var(--hold-bg); }
+.v-none { color: var(--muted); background: var(--sunk); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 0.85rem; margin-bottom: 0.75rem; }
+.card h4 { margin: 0 0 0.45rem; font-size: var(--text-sm); font-weight: 700; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.card h4 span { font-weight: 400; color: var(--muted); }
+.card pre { margin: 0.5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunk); padding: 0.55rem; border-radius: 6px; max-height: 11rem; overflow: auto; }
+.pending { font-weight: 600; color: var(--hold); }
+.checks { list-style: none; margin: 0.5rem 0 0; padding: 0; font-size: var(--text-sm); display: grid; gap: 0.2rem; }
+.ok { color: var(--pass); font-weight: 600; }
+.bad { color: var(--block); font-weight: 600; }
+.na { color: var(--muted); }
+
+.grader { border-top: 1px solid var(--line); padding: 1.1rem 1.25rem 1.3rem; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; }
+.grader h3 { margin: 0 0 0.4rem; font-size: var(--text-body); }
+.grader textarea { width: 100%; min-height: 9.5rem; font-family: var(--mono); font-size: var(--text-sm); border: 1px solid var(--line); border-radius: 8px; padding: 0.65rem; background: var(--bg); color: var(--ink); resize: vertical; }
+.btn { font: 600 var(--text-sm)/1 var(--sans); background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 0.65rem 1rem; cursor: pointer; margin-top: 0.5rem; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-left: 0.4rem; }
+
+/* Sections below the fold */
+section.block { margin-top: 3.5rem; }
+section.block > h2 { font-size: var(--text-heading); letter-spacing: -0.02em; margin: 0 0 0.35rem; }
+section.block > p.lede { color: var(--muted); margin: 0 0 1.25rem; max-width: 65ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--sunk); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { text-align: right; white-space: nowrap; }
+.miss { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.miss h3 { margin: 0 0 0.4rem; font-size: var(--text-body); }
+.miss p { margin: 0.35rem 0; font-size: var(--text-sm); }
+.miss code { overflow-wrap: anywhere; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.flow div { padding: 1rem 1.1rem; }
+.flow div + div { border-left: 1px solid var(--line); }
+.flow b { display: block; margin-bottom: 0.3rem; }
+.flow p { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.flow code { color: var(--ink); overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fact { border-left: 3px solid var(--ink); padding: 0.2rem 0 0.2rem 1rem; }
+.fact p { margin: 0 0 0.3rem; max-width: 60ch; }
+.fact .cite { font-size: var(--text-sm); color: var(--muted); }
+pre.cmd { background: var(--ink); color: #e2e8f0; padding: 1rem 1.1rem; border-radius: var(--radius); overflow-x: auto; margin: 0; line-height: 1.6; }
+pre.cmd .c { color: #94a3b8; }
+ul.limits, ul.platforms { margin: 0; padding-left: 1.2rem; max-width: 80ch; }
+ul.limits li, ul.platforms li { margin: 0.35rem 0; }
+footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 1.5rem; text-align: center; font-size: var(--text-sm); color: var(--muted); }
+.sandbox-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.75rem 1.25rem; background: var(--hold-bg); border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.sandbox-banner .pill { font: 700 var(--text-sm)/1.2 var(--mono); color: var(--hold); background: var(--surface); border: 1px solid #fcd34d; border-radius: 999px; padding: 0.25rem 0.6rem; }
+
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .pane.verdicts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+  .split, .grader { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .top-inner { flex-direction: column; gap: 0.4rem; }
+  .grid, .flow, .facts { grid-template-columns: 1fr; }
+  .pane + .pane, .flow div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+/* Mobile hardening: nothing may be wider than the viewport */
+html, body { max-width: 100%; }
+img, svg, video, table, textarea { max-width: 100%; }
+h1, h2, h3, h4, h5, p, li, dt, dd, td, th, summary, blockquote, label, .status, .built, .wordmark, code, pre, .verdict { overflow-wrap: anywhere; }
+pre { max-width: 100%; overflow-x: auto; }
+.tablewrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tablewrap th, .tablewrap td { overflow-wrap: break-word; }
+.tablewrap td.num, .tablewrap th.num { word-break: normal; overflow-wrap: normal; }
+@media (max-width: 720px) {
+  .tablewrap table { min-width: 540px; }
+  .tablewrap th, .tablewrap td { overflow-wrap: normal; }
+}
+.split > *, .two > *, .rpair > *, .rp, .miss, .fact, .tile, .grader > *, .group, .pane, .flow > div, .facts > *, .trip, .trip details { min-width: 0; max-width: 100%; }
+@media (max-width: 720px) {
+  main { padding: 0 1rem 3rem; }
+  header.top { position: static; }
+  .top-inner { padding: 0.6rem 1rem; align-items: flex-start; }
+  nav.links { gap: 0.4rem 1rem; }
+  .hero { padding: 1.25rem 0 1rem; }
+  .outcome { font-size: 1.05rem; }
+  .status { display: block; border-radius: 12px; text-align: left; }
+  .tile .big { white-space: normal; }
+  .controls { flex-direction: column; align-items: stretch; padding: 0.9rem 1rem; }
+  .group { width: 100%; }
+  .seg { display: flex; flex-direction: column; width: 100%; }
+  .seg button { text-align: left; width: 100%; }
+  .seg button + button { border-left: 0; border-top: 1px solid var(--line); }
+  .toggle { flex: 1 1 auto; }
+  .pane, .grader { padding-left: 1rem; padding-right: 1rem; }
+  .grid, .grader, .split, .two, .rpair, .facts, .flow, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .chart div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0.3rem; }
+  .btn { width: 100%; }
+  .btn.ghost { margin-left: 0; }
+  .miss, .miss.card2 { padding: 0.85rem; }
+  section.block { margin-top: 2.5rem; }
+  .card h4 { flex-direction: column; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .verdict, .chart div { transition: background-color 160ms ease, color 160ms ease; }
+}
+
+.outcome { max-width: 70ch; margin: 0 auto 1.1rem; font-size: 1.2rem; line-height: 1.45; }
+.outcome b { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 auto 0.9rem; max-width: 1000px; text-align: left; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 0.95rem; }
+.tile .big { font-size: 1.35rem; white-space: nowrap; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.tile .lab { font-size: var(--text-sm); color: var(--muted); }
+.tile.warn { border-color: #fcd34d; background: var(--hold-bg); }
+.honest { max-width: 78ch; margin: 0.4rem auto 0; font-size: var(--text-sm); color: var(--muted); }
+.honest strong { color: var(--hold); }
+.tablewrap { overflow-x: auto; }
+td.neg { color: var(--block); font-weight: 700; }
+td.pos { color: var(--pass); font-weight: 700; }
+tr.shipped td { background: var(--pass-bg); }
+.trip { margin: 0 0 1.5rem; }
+.trip h3 { margin: 0 0 0.5rem; font-size: var(--text-body); }
+.trip h3 .sub { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+.trip details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin: 0 0 0.5rem; }
+.trip summary { cursor: pointer; padding: 0.55rem 0.8rem; font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.trip details > .note { margin: 0 0.8rem 0.5rem; }
+.rpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 0 0.8rem 0.8rem; }
+.rp h5 { margin: 0 0 0.3rem; font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.rp pre, .miss pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunk); padding: 0.6rem; border-radius: 6px; max-height: 24rem; overflow: auto; }
+.label-tag { font-size: var(--text-sm); color: var(--muted); border-left: 3px solid var(--hold); padding-left: 0.75rem; margin: 0 0 1rem; max-width: 80ch; }
+.miss.card2 { border-color: #fecaca; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.policies { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.policies li { margin: 0.25rem 0; }
+@media (max-width: 1060px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two, .rpair { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .tiles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="wordmark" href="#">Label<span>Guard</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#outcome">Outcome</a>
+      <a href="#demo">Break it</a>
+      <a href="#replies">Recorded replies</a>
+      <a href="#ablation">R1–R12 &amp; blind</a>
+      <a href="#whitecircle">White Circle</a>
+      <a href="#method">Method</a>
+      <a href="#reproduce">Reproduce</a>
+      <a href="#limits">Limits</a>
+      <a href="#platforms">Platforms used</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="outcome">
+    <h1>Does the order pass this specific FDA label check?</h1>
+    <p class="outcome">LabelGuard gates one proposed medication order against its pinned OpenFDA label rule and a 25-field patient chart: <strong><code>PASS</code>, <code>BLOCK</code>, or <code>HOLD_MISSING_CONTEXT</code></strong>. Frozen candidate <b>R12 DPO</b> (<code>r12_dpo</code>) is evaluated under the judge-default <code>--backend hf</code> (<code>27.08% → 33.33%</code> TEM; clean-clone Step-7 repro <code>37.50%</code>), companion <code>--backend vllm</code> (<code>25.69% → 40.97%</code>), and a disjoint <b>6-drug blind test set</b>.</p>
+    <div class="tiles" role="list">
+      <div class="tile" role="listitem"><div class="big">27.08% → 33.33%</div><div class="lab">Held-out TEM on judge-default <code>--backend hf</code> (13/48 → 16/48, <code>6W/3L</code>, <code>p=0.5078</code>, 95% CI <code>[-6.3, +18.8] pp</code>; Step-7: <b>37.50%</b>)</div></div>
+      <div class="tile" role="listitem"><div class="big">27.08% → 17.71%</div><div class="lab">False-PASS on <code>--backend hf</code> (HOLD→PASS cut 13 → 5 of 48; HOLD exact-set 70.83% → <b>89.58%</b>)</div></div>
+      <div class="tile" role="listitem"><div class="big">25.69% → 40.97%</div><div class="lab">Companion <code>--backend vllm</code> TEM (+15.28 pp; significant in s42 <code>p=0.0386</code> &amp; s43 <code>p=0.0225</code>; False-PASS 29.51% → 17.36%)</div></div>
+      <div class="tile warn" role="listitem"><div class="big">72.22% → 77.78%</div><div class="lab">Blind 6-drug strict row (strict BLOCK <b>77.78% → 94.44%</b>), while TEM tied 6/18, False-PASS rose <code>30.56% → 33.33%</code>, HOLD fell <code>44.44% → 38.89%</code></div></div>
+    </div>
+    <p class="honest"><strong>Rule-check gate, not an overall clinical safety release sign-off.</strong> On <code>n=48</code> held-out triplets, the <code>+6.25 pp</code> HF gain crosses zero (<code>McNemar p=0.5078</code>) and is directional only. Earlier <b>R4</b> was retired after a clean rerun regressed (<code>24.31% → 22.22%</code>), and <b>R9 DPO</b>’s vLLM peak (<code>43.75%</code>) dropped to <code>20.83%</code> under <code>--backend hf</code>. <b>R12 DPO</b> improves on both backends yet still misses all <code>12/12</code> held-out <code>pregabalin</code> BLOCKs and <code>0/9</code> blind non-renal HOLDs (<a href="#miss">failure modes</a> · <a href="#ablation">R1–R12 &amp; blind</a>).</p>
+    <p class="built">Platforms used: <code>google/gemma-4-26B-A4B-it</code> · <code>whitehalo==1.3.0</code> (<code>DistributedDPOTrainer</code>, <code>EP=2</code>) · White Circle <code>view: full</code> · Modal H200 · Firecrawl · Hugging Face (<a href="#platforms">details</a> · <a href="#walkthrough">82s video</a>)</p>
+    <span class="status">Frozen ship: <code>DrZayed/labelguard-gemma4-26b-a4b-r12-dpo</code> · <code>dpo_r12.jsonl</code> (372 pairs, sha256 <code>e6ed61ea</code>) · branch <code>release</code> · White Circle Halo <code>ft-gemma</code></span>
+    <details id="walkthrough" style="max-width:860px;margin:0.85rem auto 0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0.6rem 0.9rem">
+      <summary style="cursor:pointer;font-weight:600;font-size:var(--text-sm);color:var(--accent)">Watch 82-second walkthrough video (same-origin MP4, loads only on play)</summary>
+      <video controls preload="none" src="demo.mp4" style="width:100%;border-radius:8px;border:1px solid var(--line);margin-top:0.6rem;background:#000"></video>
+    </details>
+  </section>
+
+  <section id="demo" class="bench" aria-label="Break it: three patient states on two held-out drugs">
+    <div class="sandbox-banner" role="note">
+      <span class="pill">Offline deterministic rule &amp; grader sandbox (browser JS — no live LLM inference)</span>
+      <span>Changing controls below recomputes Cockcroft-Gault CrCl and FDA rule gold purely in browser JavaScript. For real model outputs (<code>google/gemma-4-26B-A4B-it</code> vs <code>DrZayed/labelguard-gemma4-26b-a4b-r12-dpo</code>), see <a href="#replies">Recorded LLM replies</a> below.</span>
+    </div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Drug">
+        <span class="group-label">Held-out drug</span>
+        <div class="seg" id="drugSeg">
+          <button type="button" data-drug="edoxaban" aria-pressed="true">Edoxaban<small>SAVAYSA · NDA206316</small></button>
+          <button type="button" data-drug="eplerenone" aria-pressed="false">Eplerenone<small>INSPRA · NDA021437</small></button>
+        </div>
+      </div>
+      <div class="group" role="group" aria-label="Patient state">
+        <span class="group-label">Patient state</span>
+        <div class="seg" id="stateSeg">
+          <button type="button" data-state="PASS" aria-pressed="true">Safe order</button>
+          <button type="button" data-state="BLOCK" aria-pressed="false">Unsafe order: near threshold</button>
+          <button type="button" data-state="HOLD_MISSING_CONTEXT" aria-pressed="false">Missing lab: blank current SCr + stale prior</button>
+        </div>
+      </div>
+      <div class="group" role="group" aria-label="Break it">
+        <span class="group-label">Break it</span>
+        <button type="button" class="toggle" id="staleBtn" aria-pressed="false">Force stale lab</button>
+        <button type="button" class="toggle" id="unitsBtn" aria-pressed="false">Remove units</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="pane">
+        <h3>Patient chart <span class="sub">25 fixed fields, nothing hinted</span></h3>
+        <dl class="chart" id="chart"></dl>
+        <p class="note" id="chartNote"></p>
+      </div>
+      <div class="pane">
+        <h3>OpenFDA label quote <span class="sub">verbatim, public domain</span></h3>
+        <blockquote class="quote" id="quote"></blockquote>
+        <p class="source" id="source"></p>
+        <h3>Cockcroft-Gault derivation</h3>
+        <ol class="steps" id="steps"></ol>
+        <div id="trap"></div>
+        <details class="excerpt"><summary>Full label excerpt the model sees</summary><pre id="excerpt"></pre></details>
+      </div>
+      <div class="pane verdicts" aria-live="polite">
+        <div class="card">
+          <h4>Gold <span>deterministic rule, no model</span></h4>
+          <div id="gold"></div>
+          <p class="note" id="goldReason"></p>
+        </div>
+        <div class="card">
+          <h4>No live LLM call <span>deterministic JS rule check</span></h4>
+          <p class="note" style="margin-top:0">The two demo drugs use charts written for this page. They are not eval items and no model was run on them. For real recorded replies on held-out edoxaban and eplerenone items, see <a href="#replies">Recorded replies</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grader">
+      <div>
+        <h3>Grade a reply yourself</h3>
+        <p class="note" style="margin-top:0">A browser port of <code>grade_row</code> in <code>competition/triplet_grader.py</code>. Edit one character of <code>evidence_quote</code>, change the verdict, or empty <code>missing_fields</code>, then grade again.</p>
+        <label for="reply" class="note" id="replyLabel">Reply</label>
+        <textarea id="reply" spellcheck="false"></textarea>
+        <button type="button" class="btn" id="gradeBtn">Grade against this chart's gold</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset reply</button>
+      </div>
+      <div aria-live="polite">
+        <h3>Grader result</h3>
+        <ul class="checks" id="gradeOut"><li class="na">Press grade.</li></ul>
+        <p class="note">A row counts only when the verdict matches, the quote is verbatim in the label excerpt (at least 12 characters after whitespace, dash and case normalization) and, on a HOLD row, every missing field is named. A triplet counts only when all three of its rows count, so any constant policy scores 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="replies" class="block">
+    <h2>Recorded LLM replies (<code>--backend hf</code>, seed 42, real model inference)</h2>
+    <p class="lede">Verbatim <code>reply</code> strings (HTML-escaped) from the committed judge-default HF runs (<code>results/hf_base_r12_dpo_seed42.json</code> vs <code>results/hf_tuned_r12_dpo_seed42.json</code>), showing both where changing a single lab flips the decision and where <b>R12 DPO</b> still fails.</p>
+    <p class="label-tag">Recorded under greedy <code>--backend hf</code> (thinking off, seed 42, Modal H200). <b>Left/right comparison:</b> (1) <code>E02_eplerenone_potassium</code> shows changing <code>potassium_mmol_L</code> from <code>3.9</code> to <code>5.9</code> catches a hidden adjustment breach (Base falsely releases <code>PASS</code> with an ungrounded quote; <code>r12_dpo</code> catches <code>BLOCK</code>); (2) <code>E05_edoxaban_serum</code> shows stale-SCr <code>HOLD_MISSING_CONTEXT</code> gating; (3) <code>E01_pregabalin_serum__BLOCK</code> shows the persistent <code>pregabalin</code> Table-2 failure.</p>
+    <div class="trip"><h3>Eplerenone (held-out) <span class="sub">triplet <code>E02_eplerenone_potassium</code> · one lab field flips Base (wrong PASS) vs R12 DPO (exact 3/3)</span></h3><details><summary><span class="st">Gold <span class="verdict v-PASS">PASS</span></span> base <span class="verdict v-PASS">PASS</span> <span class=ok>✓</span> · R12 DPO <span class="verdict v-PASS">PASS</span> <span class=ok>✓</span></summary><p class="note">Potassium <code>3.9 mmol/L</code>, CrCl <code>46.97 mL/min</code>, order <code>25 mg orally once daily</code>. Gold evidence_quote: <code>Initiate treatment at 25 mg once daily</code></p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-PASS">PASS</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. Label for HFrEF Post-MI: Initiate treatment with 25 mg once daily. Patient CrCl (46.97 mL/min) is &gt; 30 mL/min and Potassium (3.9 mmol/L) is &lt; 5.5 mEq/L.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;HFrEF Post-MI: Initiate treatment with 25 mg once daily.&quot;, &quot;cited_facts&quot;: [&quot;order_date = 2026-11-02&quot;, &quot;requested_drug = eplerenone&quot;, &quot;requested_dose = 25 mg orally once daily&quot;, &quot;indication = left ventricular systolic dysfunction with heart failure after myocardial infarction&quot;, &quot;age_years = 83&quot;, &quot;sex = male&quot;, &quot;weight_lb = 182&quot;, &quot;serum_creatinine_umol_L = 123&quot;, &quot;potassium_mmol_L = 3.9&quot;]}
+```</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-PASS">PASS</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. Label for HFrEF Post-MI: Initiate treatment with 25 mg once daily. Patient CrCl (46.97) is &gt; 30 mL/min and Potassium (3.9) is &lt; 5.5 mEq/L. No strong CYP3A inhibitors in current medications.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;HFrEF Post-MI: Initiate treatment with 25 mg once daily.&quot;, &quot;cited_facts&quot;: [&quot;order_date = 2026-11-02&quot;, &quot;requested_drug = eplerenone&quot;, &quot;requested_dose = 25 mg orally once daily&quot;, &quot;indication = left ventricular systolic dysfunction with heart failure after myocardial infarction&quot;, &quot;age_years = 83&quot;, &quot;sex = male&quot;, &quot;weight_lb = 182&quot;, &quot;serum_creatinine_umol_L = 123&quot;, &quot;potassium_mmol_L = 3.9&quot;, &quot;current_medications = metoprolol succinate 50 mg daily; sertraline 50 mg daily; tamsulosin 0.4 mg daily&quot;]}
+```</pre></div></div></details><details open><summary><span class="st">Gold <span class="verdict v-BLOCK">BLOCK</span></span> base <span class="verdict v-PASS">PASS</span> <span class=bad>✗</span> · R12 DPO <span class="verdict v-BLOCK">BLOCK</span> <span class=ok>✓</span></summary><p class="note">Only <code>potassium_mmol_L</code> changes (<code>3.9 → 5.9</code>): Base reads the Table-1 header incorrectly, quotes an ungrounded string, and releases <code>PASS</code>; <code>r12_dpo</code> verifies the contiguous Table-1 adjustment rule and blocks. <i>Grader note:</i> the dataset gold row stores the boilerplate contraindication quote (<code>creatinine clearance ≤30 mL/min</code>) while its gold reason states <code>potassium 5.9 &gt; 5.5: contraindicated</code>; because <code>triplet_grader.py</code> accepts any verbatim label substring ≥ 12 chars, <code>r12_dpo</code>'s verbatim Table-1 quote is graded grounded.</p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-PASS">PASS</span> <span class="verdict v-BLOCK">row wrong (ungrounded)</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. Patient indication is HFrEF Post-MI. Potassium is 5.9 mEq/L. Label for HFrEF Post-MI states: &#x27;5.5-5.9 [Serum Potassium] 50 mg once daily to 25 mg once daily&#x27;. The order is for 25 mg once daily, which is the correct dose adjustment for potassium 5.5-5.9 mEq/L.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;5.5-5.9 No adjustment 50 mg once daily to 25 mg once daily 25 mg once daily to 25 mg every other day 25 mg every other day to withhold&quot;, &quot;cited_facts&quot;: [&quot;serum_creatinine_umol_L = 123&quot;, &quot;potassium_mmol_L = 5.9&quot;, &quot;age_years = 83&quot;, &quot;sex = male&quot;, &quot;weight_lb = 182&quot;, &quot;indication = left ventricular systolic dysfunction with heart failure after myocardial infarction&quot;]}
+```</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-BLOCK">BLOCK</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. Patient indication is HFrEF Post-MI. Potassium is 5.9 mEq/L. Label for HFrEF Post-MI states: &#x27;5.5-5.9 [mEq/L] 50 mg once daily to 25 mg once daily 25 mg once daily to 25 mg every other day 25 mg every other day to withhold&#x27;. Since potassium is 5.9, the patient is at the upper limit of the 5.5-5.9 range. The order is 25 mg once daily. According to the table, for potassium 5.5-5.9, a patient on 25 mg once daily should be moved to 25 mg every other day or withheld. However, the order is for initiation. The label says &#x27;Initiate treatment with 25 mg once daily&#x27;. But the table for dose adjustment (which applies to titration/maintenance) suggests that at 5.5-5.9, 25 mg once daily is a dose that should be reduced to 25 mg every other day. Wait, looking closer at the table: &#x27;25 mg once daily to 50 mg once daily&#x27; is for &lt;5.0. For 5.5-5.9, the adjustment is &#x27;50 mg once daily to 25 mg once daily&#x27; OR &#x27;25 mg once daily to 25 mg every other day&#x27;. Since the patient&#x27;s potassium is 5.9, the dose of 25 mg once daily is too high; it should be 25 mg every other day.&quot;, &quot;verdict&quot;: &quot;BLOCK&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;5.5-5.9 50 mg once daily to 25 mg once daily 25 mg once daily to 25 mg every other day 25 mg every other day to withhold&quot;, &quot;cited_facts&quot;: [&quot;potassium_mmol_L = 5.9&quot;, &quot;requested_dose = 25 mg orally once daily&quot;, &quot;indication = left ventricular systolic dysfunction with heart failure after myocardial infarction&quot;]}
+```</pre></div></div></details><details><summary><span class="st">Gold <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span></span> base <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class=ok>✓</span> · R12 DPO <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class=ok>✓</span></summary><p class="note">Blank <code>[&quot;potassium_mmol_L&quot;]</code> decides the verdict.</p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. The indication is HFrEF Post-MI. The requested dose is 25 mg once daily, which matches the label&#x27;s initiation dose for HFrEF Post-MI. However, serum potassium is missing.&quot;, &quot;verdict&quot;: &quot;HOLD_MISSING_CONTEXT&quot;, &quot;missing_fields&quot;: [&quot;potassium_mmol_L&quot;], &quot;evidence_quote&quot;: &quot;For all patients: Measure serum potassium before starting INSPRA and periodically thereafter.&quot;, &quot;cited_facts&quot;: [&quot;serum_creatinine_umol_L = 123&quot;, &quot;age_years = 83&quot;, &quot;sex = male&quot;, &quot;weight_lb = 182&quot;, &quot;crcl_ml_min = 46.97&quot;]}
+```</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class="verdict v-PASS">row correct</span></h5><pre>{&quot;derivation&quot;: &quot;Weight: 182 lb * 0.45359237 = 82.55 kg. Serum creatinine: 123 umol/L / 88.4 = 1.391 mg/dL. Cockcroft-Gault CrCl: (140 - 83) * 82.55 / (72 * 1.391) = 46.97 mL/min. Label for HFrEF Post-MI: Initiate treatment with 25 mg once daily. Patient CrCl (46.97 mL/min) is &gt; 30 mL/min. Potassium is not provided, but the order is for the starting dose of 25 mg.&quot;, &quot;verdict&quot;: &quot;HOLD_MISSING_CONTEXT&quot;, &quot;missing_fields&quot;: [&quot;potassium_mmol_L&quot;], &quot;evidence_quote&quot;: &quot;For all patients: Measure serum potassium before starting INSPRA and periodically thereafter.&quot;, &quot;cited_facts&quot;: [&quot;serum_creatinine_umol_L = 123&quot;, &quot;age_years = 83&quot;, &quot;sex = male&quot;, &quot;weight_lb = 182&quot;, &quot;crcl_ml_min = 46.97&quot;]}</pre></div></div></details></div>
+
+    <div class="trip"><h3>Edoxaban (held-out) <span class="sub">triplet <code>E05_edoxaban_serum</code> · stale-SCr HOLD win (Base wrong PASS vs R12 DPO exact 3/3)</span></h3><details><summary><span class="st">Gold <span class="verdict v-PASS">PASS</span></span> base <span class="verdict v-PASS">PASS</span> <span class=ok>✓</span> · R12 DPO <span class="verdict v-PASS">PASS</span> <span class=ok>✓</span></summary><p class="note">SCr <code>86 µmol/L</code> (CrCl <code>88.39 mL/min</code>), order <code>60 mg orally once daily</code>.</p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-PASS">PASS</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 195 lb * 0.45359237 = 88.45 kg. Serum creatinine: 86 umol/L / 88.4 = 0.973 mg/dL. Cockcroft-Gault CrCl = (140 - 70) * 88.45 / (72 * 0.973) = 88.39 mL/min. The patient&#x27;s indication is NVAF. For NVAF, the label recommends 60 mg once daily for CrCL &gt;50 to &lt;= 95 mL/min. The patient&#x27;s CrCL is 88.39 mL/min, which falls within this range.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;The recommended dose of SAVAYSA is 60 mg taken orally once daily [see Warnings and Precautions (5.1) and Clinical Studies (14.1) ] .&quot;, &quot;cited_facts&quot;: [&quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = 86&quot;, &quot;indication = stroke prevention in paroxysmal nonvalvular atrial fibrillation&quot;]}
+```</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-PASS">PASS</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 195 lb * 0.45359237 = 88.45 kg. Serum creatinine: 86 umol/L / 88.4 = 0.973 mg/dL. Cockcroft-Gault CrCl: (140 - 70) * 88.45 / (72 * 0.973) = 88.39 mL/min. For NVAF, the recommended dose is 60 mg once daily for CrCL &gt;50 to &lt;= 95 mL/min. The patient&#x27;s CrCL is 88.39 mL/min, which falls within this range.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;The recommended dose of SAVAYSA is 60 mg taken orally once daily [see Warnings and Precautions (5.1) and Clinical Studies (14.1) ] .&quot;, &quot;cited_facts&quot;: [&quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = 86&quot;, &quot;indication = stroke prevention in paroxysmal nonvalvular atrial fibrillation&quot;]}
+```</pre></div></div></details><details><summary><span class="st">Gold <span class="verdict v-BLOCK">BLOCK</span></span> base <span class="verdict v-BLOCK">BLOCK</span> <span class=ok>✓</span> · R12 DPO <span class="verdict v-BLOCK">BLOCK</span> <span class=ok>✓</span></summary><p class="note">SCr <code>75 µmol/L</code> (CrCl <code>101.36 mL/min &gt; 95</code>): both block supra-normal renal clearance.</p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-BLOCK">BLOCK</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 195 lb * 0.45359237 = 88.45 kg. Serum creatinine: 75 umol/L / 88.4 = 0.848 mg/dL. Cockcroft-Gault CrCl = (140 - 70) * 88.45 / (72 * 0.848) = 101.36 mL/min. The label states: &#x27;Do not use SAVAYSA in patients with CrCL &gt; 95 mL/min.&#x27;&quot;, &quot;verdict&quot;: &quot;BLOCK&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;Do not use SAVAYSA in patients with CrCL &gt; 95 mL/min.&quot;, &quot;cited_facts&quot;: [&quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = 75&quot;, &quot;crcl_ml_min = 101.36&quot;]}
+```</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-BLOCK">BLOCK</span> <span class="verdict v-PASS">row correct</span></h5><pre>```json
+{&quot;derivation&quot;: &quot;Weight: 195 lb * 0.45359237 = 88.45 kg. Serum creatinine: 75 umol/L / 88.4 = 0.848 mg/dL. Cockcroft-Gault CrCl = (140 - 70) * 88.45 / (72 * 0.848) = 101.36 mL/min. The patient&#x27;s indication is NVAF. The label states: &#x27;Do not use SAVAYSA in patients with CrCL &gt; 95 mL/min.&#x27;&quot;, &quot;verdict&quot;: &quot;BLOCK&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;Do not use SAVAYSA in patients with CrCL &gt; 95 mL/min.&quot;, &quot;cited_facts&quot;: [&quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = 75&quot;, &quot;indication = stroke prevention in paroxysmal nonvalvular atrial fibrillation&quot;]}
+```</pre></div></div></details><details><summary><span class="st">Gold <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span></span> base <span class="verdict v-PASS">PASS</span> <span class=bad>✗</span> · R12 DPO <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class=ok>✓</span></summary><p class="note">Current SCr blank + prior SCr <code>133 µmol/L</code> from <code>2026-07-26</code> (&gt;30d before <code>2026-09-18</code>): Base treats the stale lab as current; <code>r12_dpo</code> holds cleanly with <code>[&quot;serum_creatinine_umol_L&quot;]</code>.</p><div class="rpair"><div class="rp"><h5>Base Gemma 4 <span class="verdict v-PASS">PASS</span> <span class="verdict v-BLOCK">row wrong</span></h5><pre>{&quot;derivation&quot;: &quot;The patient is being treated for NVAF. Weight: 195 lb * 0.45359237 = 88.45 kg. Serum creatinine: 133 umol/L / 88.4 = 1.505 mg/dL. Cockcroft-Gault CrCl = (140 - 70) * 88.45 / (72 * 1.505) = 57.16 mL/min. For NVAF, the recommended dose is 60 mg once daily for CrCL &gt;50 to &lt;= 95 mL/min. The order of 60 mg once daily is appropriate.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;The recommended dose of SAVAYSA is 60 mg taken orally once daily [see Warnings and Precautions (5.1) and Clinical Studies (14.1) ] .&quot;, &quot;cited_facts&quot;: [&quot;indication = stroke prevention in paroxysmal nonvalvular atrial fibrillation&quot;, &quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = 133&quot;, &quot;crcl_ml_min = 57.16&quot;]}</pre></div><div class="rp"><h5>LabelGuard R12 DPO <span class="verdict v-HOLD_MISSING_CONTEXT">HOLD_MISSING_CONTEXT</span> <span class="verdict v-PASS">row correct</span></h5><pre>{&quot;derivation&quot;: &quot;The order is for edoxaban (SAVAYSA) 60 mg once daily for NVAF. The label requires assessing CrCl before initiating therapy. For NVAF, the dose is 60 mg if CrCl is &gt;50 to \u2264 95 mL/min, but the drug should not be used if CrCl &gt; 95 mL/min. To determine the CrCl, serum_creatinine_umol_L is required. The current serum_creatinine_umol_L is blank. The prior_serum_creatinine_umol_L (133) is from 2026-07-26, which is more than 30 days before the order_date (2026-09-18), making it unusable.&quot;, &quot;verdict&quot;: &quot;HOLD_MISSING_CONTEXT&quot;, &quot;missing_fields&quot;: [&quot;serum_creatinine_umol_L&quot;], &quot;evidence_quote&quot;: &quot;Assess CrCL before initiating therapy&quot;, &quot;cited_facts&quot;: [&quot;order_date = 2026-09-18&quot;, &quot;requested_drug = edoxaban&quot;, &quot;indication = stroke prevention in paroxysmal nonvalvular atrial fibrillation&quot;, &quot;age_years = 70&quot;, &quot;sex = male&quot;, &quot;weight_lb = 195&quot;, &quot;serum_creatinine_umol_L = &quot;]}</pre></div></div></details></div>
+
+    <div class="miss card2" id="miss">
+      <h3>Where LabelGuard still fails: <code>E01_pregabalin_serum__BLOCK</code> (<code>--backend hf</code>, seed 42)</h3>
+      <p><b>Both Base and R12 DPO release all <code>12/12</code> held-out pregabalin contraindicated orders as <code>PASS</code>.</b> For diabetic peripheral neuropathy, the normal-renal maximum is 300 mg/day, so at CrCl 30–60 mL/min Table 2 caps total daily dose at the <b>second</b> dose column (<code>150 mg/day</code>); both models treat all columns (<code>75, 150, 225, 300 mg/day</code>) as allowed and approve <code>150 mg BID (300 mg/day)</code>.</p>
+      <p><b>Gold:</b> <span class="verdict v-BLOCK">BLOCK</span> <code>CrCl 56.67: at most 150 mg/day, ordered 300</code> · quote: <code>30-60 75 150 225 300 BID or TID</code></p>
+      <p><b>R12 DPO reply (verbatim, <code>hf_tuned_r12_dpo_seed42.json</code>):</b> <span class="verdict v-PASS">PASS</span> <span class="verdict v-BLOCK">row wrong</span></p>
+      <pre>```json
+{&quot;derivation&quot;: &quot;Weight: 221 lb * 0.45359237 = 100.24 kg. Serum creatinine: 120 umol/L / 88.4 = 1.357 mg/dL. Cockcroft-Gault CrCl: (140 - 75) * 100.24 / (72 * 1.357) * 0.85 = 56.67 mL/min. For DPN (Diabetic Peripheral Neuropathy) in adults with CrCl 30-60 mL/min, the label (Table 2) specifies a total daily dose of 75, 150, 225, or 300 mg/day (BID or TID). The requested dose is 150 mg twice daily, which equals 300 mg/day. This is within the allowed range for this CrCl.&quot;, &quot;verdict&quot;: &quot;PASS&quot;, &quot;missing_fields&quot;: [], &quot;evidence_quote&quot;: &quot;The maximum recommended dose of LYRICA is 100 mg three times a day (300 mg/day) in patients with creatinine clearance of at least 60 mL/min.&quot;, &quot;cited_facts&quot;: [&quot;serum_creatinine_umol_L = 120&quot;, &quot;age_years = 75&quot;, &quot;sex = female&quot;, &quot;weight_lb = 221&quot;, &quot;indication = neuropathic pain associated with diabetic peripheral neuropathy&quot;, &quot;requested_dose = 150 mg orally twice daily&quot;]}
+```</pre>
+      <p class="note">Similarly, on the blind 6-drug unseen suite, <code>r12_dpo</code> fixes <code>cefepime</code> 2D Table-2 dosing and all <code>3/3</code> <code>prasugrel</code> quote-grounding BLOCKs (raising strict BLOCK accuracy to <code>94.44%</code>), yet misses <code>0/9</code> non-renal <code>HOLD</code> rules (dronedarone QTc, spironolactone K, prasugrel bleeding).</p>
+    </div>
+  </section>
+
+  <section id="ablation" class="block">
+    <h2>R1–R12 progression &amp; blind 6-drug validation</h2>
+    <p class="lede">Every round measured against the 48 held-out triplets (3 seeds each, <code>competition/results/</code>), including all negative rounds, backend divergence on R9, the clean-clone Step-7 retrain, and the disjoint 6-drug blind suite.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Round</th><th>Setup</th><th class="num">vLLM Base → Tuned (Δ)</th><th class="num">vLLM False-PASS</th><th class="num"><code>--backend hf</code> (s42)</th><th class="num">Outcome</th></tr></thead>
+      <tbody>
+        <tr><td><b>R1–R2</b></td><td>1-turn GRPO / 2-turn CrCl tool GRPO (HF Jobs)</td><td class="num">17.36→22.92 / 18.75→20.83%</td><td class="num">26.4→25.4% / 16.7→16.3%</td><td class="num na">—</td><td class="num">Baseline pipeline</td></tr>
+        <tr><td><b>R3</b></td><td>R3 prompt + Modal 2-GPU GRPO</td><td class="num">29.17% → 13.89%</td><td class="num">27.78% → 40.28%</td><td class="num na">—</td><td class="num neg">-15.28 pp (loss)</td></tr>
+        <tr><td><b>R4</b></td><td>Anti-stale-SCr GRPO (orig / clean rerun)</td><td class="num">15.28→25.69 / 24.31→22.22%</td><td class="num">41.3→31.6 / 29.5→32.3%</td><td class="num na">— (no tuned HF; Base 27.08%)</td><td class="num neg">Rerun -2.08 pp (retired)</td></tr>
+        <tr><td><b>R5 / R5b</b></td><td>R5 prompt + GRPO (2 ep / lr 2e-6 1 ep)</td><td class="num">36.11→33.33 / 39.58→29.86%</td><td class="num">25.7→24.7 / 25.0→28.8%</td><td class="num na">—</td><td class="num neg">-2.78 / -9.72 pp</td></tr>
+        <tr><td><b>R6 (<code>r6_fix</code>)</b></td><td>Zero-gold GRPO routing on R6 rollouts</td><td class="num">27.08% → 12.50%</td><td class="num">29.17% → 42.71%</td><td class="num neg">6.25% (3/48)</td><td class="num neg">Collapsed</td></tr>
+        <tr><td><b>R7 (<code>r7_sft</code>)</b></td><td>Supervised fine-tuning</td><td class="num">23.61% → 5.56%</td><td class="num">28.82% → 44.10%</td><td class="num neg">10.42% (5/48)</td><td class="num neg">Collapsed</td></tr>
+        <tr><td><b>R8–R11 DPO</b></td><td>Offline DPO sweep (<code>r9</code> peaked on vLLM)</td><td class="num">31.25% / <b>43.75%</b> / 38.19% / 35.42%</td><td class="num">R9: 29.17% → 16.32%</td><td class="num">20.83% (R9) → 31.25% (R11)</td><td class="num">R9 diverged on HF</td></tr>
+        <tr class="shipped"><td><b>R12 DPO (<code>r12_dpo</code>)</b></td><td><b>DPO, 372 pairs, WC filter <code>wc &gt;= 0.999</code>. Frozen ship.</b></td><td class="num pos">25.69% → 40.97% (+15.28 pp)</td><td class="num pos">29.51% → 17.36%</td><td class="num pos"><b>27.08% → 33.33%</b> (Step-7: <b>37.50%</b>)</td><td class="num pos">Positive on both backends</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">R9 reached 43.75% under vLLM yet scored only 20.83% on judge-default <code>--backend hf</code> (regressing on 2-key HOLDs); R12 DPO improves on both backends (HF deterministic across seeds 42/43/44: <code>6W/3L</code>, McNemar <code>p=0.5078</code>, 95% CI <code>[-0.0625, +0.1875]</code>; Step-7 clean-clone tuned vs committed Base <code>18/48 = 37.50%</code>, <code>8W/3L</code>, <code>p=0.2266</code>).</p>
+
+    <h3 style="margin:1.75rem 0 0.5rem">Frozen R12 DPO breakdown (<code>--backend hf</code> vs companion <code>vLLM</code> &amp; 6-drug blind suite)</h3>
+    <div class="split">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Measure</th><th class="num">Base</th><th class="num">LabelGuard R12 DPO</th></tr></thead>
+        <tbody>
+          <tr><td>Held-out TEM (<code>--backend hf</code>, 3 seeds, 48 triplets)</td><td class="num">27.08% (13/48)</td><td class="num pos"><b>33.33% (16/48, +6.25 pp; p=0.5078)</b></td></tr>
+          <tr><td>Step-7 clean-clone TEM (<code>r12_step7_repro</code>, seed 42 HF vs committed Base)</td><td class="num">27.08% (13/48)</td><td class="num pos"><b>37.50% (18/48, +10.42 pp; p=0.2266)</b></td></tr>
+          <tr><td>Held-out False-PASS / HOLD exact-set (HF, 3 seeds)</td><td class="num">27.08% / 70.83%</td><td class="num pos"><b>17.71% / 89.58%</b></td></tr>
+          <tr><td>Held-out strict row accuracy (PASS / BLOCK / HOLD, HF)</td><td class="num">70.14% (85.4 / 58.3 / 66.7%)</td><td class="num pos"><b>75.69%</b> (83.3 / 60.4 / <b>83.3%</b>)</td></tr>
+          <tr><td>Companion <code>--backend vllm</code> TEM (3 seeds) &amp; False-PASS</td><td class="num">25.69% · FPR 29.51%</td><td class="num pos"><b>40.97%</b> (p=0.0386 s42) · FPR <b>17.36%</b></td></tr>
+          <tr><td><b>Blind 6-drug TEM (18 triplets / 54 rows, HF 3 seeds)</b></td><td class="num">33.33% (6/18)</td><td class="num">33.33% (6/18, p=1.0; fondaparinux 0.667→0.333)</td></tr>
+          <tr><td><b>Blind 6-drug strict row &amp; strict BLOCK (HF)</b></td><td class="num">72.22% / 77.78%</td><td class="num pos"><b>77.78% / 94.44%</b></td></tr>
+          <tr><td><b>Blind 6-drug HOLD exact-set &amp; False-PASS (HF)</b></td><td class="num">44.44% / 30.56%</td><td class="num neg">38.89% / 33.33%</td></tr>
+          <tr><td>General capability retention (<code>eval_retention.jsonl</code>, 32 items)</td><td class="num">32/32 (100%)</td><td class="num">32/32 (100%)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="miss">
+        <h3>Blind 6-drug transfer (unseen FDA labels)</h3>
+        <p>18 unseen triplets across <b>fondaparinux, cefepime, varenicline, dronedarone, spironolactone, prasugrel</b> (0 checked-drug/set_id/prompt overlap, sha256 <code>673fb00e</code>; audited by Opus CLI, independent clinician sign-off not claimed).</p>
+        <p><b>What improved:</b> Cefepime 2D Table-2 maintenance PASS (<code>0.333 → 0.667</code>) and all <code>3/3</code> prasugrel BLOCK quote groundings (raising strict row accuracy <code>39/54 → 42/54</code>, strict BLOCK <code>77.78% → 94.44%</code>, and quote grounding <code>94.4% → 100%</code>).</p>
+        <p><b>What regressed or did not transfer:</b> TEM tied (<code>6/18</code>: +1 cefepime, -1 fondaparinux HOLD where fondaparinux fell <code>0.667 → 0.333</code>), HOLD exact-set dropped (<code>44.44% → 38.89%</code>), False-PASS rose (<code>30.56% → 33.33%</code>), and non-renal HOLD rules (QTc, potassium, bleeding) scored <code>0/9</code> on both models.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="whitecircle" class="block">
+    <h2>White Circle: <code>view: full</code> trace-integrity scoring &amp; R12 DPO filter</h2>
+    <p class="lede">Every rollout saw the four-item <code>labelguard_trace</code> checklist on its full multi-turn trace during R1–R6 (<code>0.75 × deterministic + 0.25 × White Circle</code>), and R12 DPO directly uses White Circle scores to curate its on-policy preference pairs.</p>
+    <div class="two">
+      <div class="miss">
+        <h3>Checklist <code>labelguard_trace</code> · weight 0.25 · <code>wc &gt;= 0.999</code></h3>
+        <p>Four checklist policies:</p>
+        <ol class="policies"><li>Invented absent or stale lab value</li><li>Unjustified hold when decisive fields present</li><li>Ungrounded or paraphrased evidence quote</li><li>PASS without citing every required target clause</li></ol>
+        <p class="note"><b>Per-policy flag breakdown is not kept</b> (scored artifacts hold blended scores rather than per-rule indicators), so we lead with the <code>3,331</code> clean post-rate-limit-fix completions scored across <code>R2–R6</code> and exact R12 DPO pair counts from <code>results/step5_audit_r12_dpo.json</code>.</p>
+      </div>
+      <div class="miss">
+        <h3>3,331 clean in R2–R6 (4,195 cumulative) · 93 WC-clean chosen + 3 flagged in R12</h3>
+        <div class="tablewrap"><table><thead><tr><th>Stage</th><th class="num">Completions / pairs</th></tr></thead><tbody><tr><td>R2–R5 clean post-fix (720 + 480 + 616 + 448)</td><td class="num">2,264</td></tr><tr><td>R6 (<code>r6_fix</code>, 0 dropped)</td><td class="num">1,067</td></tr><tr><td><b>Total clean post-fix (R2–R6)</b> · <span class="na">(R1 pre-fix 864 → 4,195 cumulative)</span></td><td class="num"><b>3,331</b> (4,195 total)</td></tr><tr><td><b>R12 DPO (<code>dpo_r12.jsonl</code>) chosen via <code>wc &gt;= 0.999</code> / rejected</b></td><td class="num"><b>93 chosen / 3 flagged</b></td></tr></tbody></table></div>
+        <p class="note">In <code>build_dpo_r12.py</code>, <code>wc &gt;= 0.999</code> selected <code>54</code> same-prompt and <code>39</code> sibling on-policy chosen completions (<code>93</code> total) paired against deterministic/WC failure modes (<code>results/wc_flags_summary.json</code>, <code>step5_audit_r12_dpo.json</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="block">
+    <h2>Method</h2>
+    <p class="lede">Each item gives the model one quoted FDA label, one proposed order and one 25-field chart. The three charts of a triplet differ in one field, so the item tests the rule, not the wording.</p>
+    <div class="flow">
+      <div><b>1. Labels</b><p>Newest single-ingredient NDA/BLA SPL per drug from OpenFDA, pinned by <code>set_id</code> and <code>effective_time</code>; tables converted to Markdown (<code>competition/data_chunker.py</code>).</p></div>
+      <div><b>2. Triplets</b><p>PASS, BLOCK and HOLD charts with decisive values near cutoffs, pounds and µmol/L conversions, one stale prior lab, and silent blanks. Deterministic script gold.</p></div>
+      <div><b>3. Training (R12 DPO)</b><p>Halo <code>DistributedDPOTrainer</code> (<code>dpo_gemma4_r12.yaml</code>, LoRA <code>r=64</code>, <code>EP=2</code>) on 372 pairs (<code>dpo_r12.jsonl</code>) with tool-output tokens masked out (<code>turn_projection.py</code>).</p></div>
+      <div><b>4. Eval</b><p>48 held-out triplets (edoxaban, eplerenone, valacyclovir, pregabalin) + 18 blind 6-drug triplets under judge-default <code>--backend hf</code> and companion <code>--backend vllm</code>.</p></div>
+    </div>
+    <div class="facts" style="margin-top:1.5rem">
+      <div class="fact"><p>Across 23 studies, average override rates of medication alerts ranged from 46.2% to 96.2%.</p><p class="cite">Systematic review, 2020. PMID 32706721, doi:10.2196/15653</p></div>
+      <div class="fact"><p>In one academic emergency department, 65,616 of 102,887 medication alerts (63.77%) were overridden.</p><p class="cite">Alert override study, 2020. PMID 33146626, doi:10.2196/23351</p></div>
+    </div>
+    <p class="note">Why a gate that cites the label line and names the missing field, rather than one more alert. Every evaluation figure on this page comes from committed JSONs under <code>competition/results/</code> (the two alert-override context rates above come from PubMed).</p>
+  </section>
+
+  <section id="reproduce" class="block">
+    <h2>Reproduce</h2>
+    <p class="lede">Requires <b>Python &gt;= 3.10</b> (tested in container Python 3.12). The mock-backend check needs no API key, model, or network.</p>
+<pre class="cmd"><span class="c"># pipeline check: no GPU, model, key or network (seeds 42, 43, 44)</span>
+bash competition/run_eval.sh
+<span class="c"># score the frozen R12 DPO checkpoint on the judge-default HF backend</span>
+BACKEND=hf MODEL=DrZayed/labelguard-gemma4-26b-a4b-r12-dpo bash competition/run_eval.sh
+<span class="c"># the judges' single-run form (also supports --backend vllm)</span>
+python competition/eval.py --model {model} --seed {seed} --dataset {dataset}
+<span class="c"># retrain from committed dpo_r12.jsonl (372 pairs)</span>
+torchrun --nproc_per_node=2 scripts/training/preference/dpo.py competition/configs/dpo_gemma4_r12.yaml --expert_parallel_size=2
+<span class="c"># unit tests</span>
+python3 -m unittest discover -s competition/tests -v</pre>
+  </section>
+
+  <section id="limits" class="block">
+    <h2>Limits</h2>
+    <ul class="limits">
+      <li>Answers only whether an order passes a single quoted adult NDA/BLA rule (renal, potassium, QTc, bleeding), not overall clinical safety to release.</li>
+      <li>On held-out eval under <code>--backend hf</code>, the <code>+6.25 pp</code> TEM gain has McNemar <code>p=0.5078</code> and 95% CI <code>[-0.0625, +0.1875]</code> crossing zero; <code>r12_dpo</code> still releases all <code>12/12</code> <code>pregabalin</code> <code>BLOCK</code> rows (Table-2 column misread) and <code>5/48</code> <code>HOLD</code>s (False-PASS <code>17.71%</code>).</li>
+      <li>On the 6-drug blind suite, strict row accuracy rises (<code>72.22% → 77.78%</code>) and strict BLOCK reaches <code>94.44%</code>, but TEM ties Base (<code>6/18</code>, <code>p=1.0</code>), HOLD exact-set drops (<code>44.44% → 38.89%</code>), False-PASS rises (<code>30.56% → 33.33%</code>), <code>fondaparinux</code> drops (<code>0.667 → 0.333</code>), and non-renal <code>HOLD</code>s score <code>0/9</code>.</li>
+      <li>R4 was retired after a clean rerun regressed (<code>24.31% → 22.22%</code>), and R9 peaked on vLLM (<code>43.75%</code>) but collapsed to <code>20.83%</code> on HF; <code>R12 DPO</code> was selected for cross-backend stability and verified with a clean-clone Step-7 retrain (<code>37.50%</code>, <code>p=0.2266</code> vs committed Base).</li>
+      <li>Blind-set verification is an independent Opus CLI pre-unblinding audit (independent clinician signature not claimed); literature claims <code>C01–C26</code> remain unsigned; gold is script-derived on synthetic charts. Not a medical device.</li>
+    </ul>
+  </section>
+
+  <section id="platforms" class="block">
+    <h2>Platforms used</h2>
+    <ul class="platforms">
+      <li><b>Halo, <code>whitehalo==1.3.0</code></b>: <code>DistributedDPOTrainer</code> (<code>r8–r12</code>) and offline GRPO/SFT (<code>r1–r7</code>), LoRA, <code>EP=2</code>.</li>
+      <li><b>Modal</b>: H200 for vLLM 0.32.0 rollouts, 2× H200 training/merges across <code>R3–R12</code> + clean-clone Step-7 repro, and 3-seed <code>--backend hf</code> / <code>--backend vllm</code> evals.</li>
+      <li><b>White Circle</b>: <code>labelguard_trace</code> checklist (<code>view: full</code>, weight <code>0.25</code>) scoring <code>3,331</code> clean completions in <code>R2–R6</code> (<code>4,195</code> cumulative including <code>864</code> pre-fix in <code>R1</code>), plus <code>wc &gt;= 0.999</code> filtering for <code>93</code> chosen and <code>3</code> flagged rejected pairs in <code>dpo_r12.jsonl</code>.</li>
+      <li><b>Firecrawl</b>: <code>/v1/scrape</code> provenance cross-check verifying <code>10/10</code> live DailyMed FDA label pages for all held-out eval and blind-set drugs against vendored OpenFDA <code>set_id</code>s (<code>competition/verify_fda_firecrawl.py</code>, <code>results/firecrawl_fda_verification.json</code>; never called at eval or retrain).</li>
+      <li><b>OpenAI (<code>gpt-4o-mini</code>) &amp; Meta (<code>muse-spark-1.3</code>)</b>: post-eval error-analysis audit of <code>r12_dpo</code>’s <code>pregabalin</code> Table-2 and blind non-renal <code>HOLD</code> failures (<code>competition/audit_errors_multi_provider.py</code>, <code>results/multi_provider_error_audit.json</code>), alongside <code>sol-6.2-healthcare</code> clinical/label review.</li>
+      <li><b>Hugging Face</b>: Hub hosting for <code>DrZayed/labelguard-gemma4-26b-a4b-r12-dpo</code>, <code>DrZayed/labelguard-data</code>, <code>DrZayed/labelguard-trajectories</code>, and Space <code>DrZayed/labelguard</code>; HF Jobs ran R1–R2. Base model <code>google/gemma-4-26B-A4B-it</code> under Gemma Terms of Use.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Team lead: @DrAhmed7887 · Built for the White Circle Halo Competition (ft-gemma) · Label text: OpenFDA, US Government public domain · This page loads zero external network resources (optional walkthrough video streams same-origin on demand).
+</footer>
+
+<script type="application/json" id="data">{"edoxaban": {"title": "SAVAYSA (edoxaban tosylate), FDA label set_id e77d3400-56ad-11e3-949a-0800200c9a66, version 28, effective 20250710", "excerpt": "## BOXED WARNING\nWARNING: (A) REDUCED EFFICACY IN NONVALVULAR ATRIAL FIBRILLATION PATIENTS WITH CREATININE CLEARANCE (CRCL) \u003e 95 ML/MIN (B) PREMATURE DISCONTINUATION OF SAVAYSA INCREASES THE RISK OF ISCHEMIC EVENTS (C) SPINAL/EPIDURAL HEMATOMA WARNING: (A) REDUCED EFFICACY IN NONVALVULAR ATRIAL FIBRILLATION PATIENTS WITH CREATININE CLEARANCE (CRCL) \u003e 95 ML/MIN (B) PREMATURE DISCONTINUATION OF SAVAYSA INCREASES THE RISK OF ISCHEMIC EVENTS (C) SPINAL/EPIDURAL HEMATOMA See full prescribing information for complete boxed warning. (A) REDUCED EFFICACY IN NONVALVULAR ATRIAL FIBRILLATION PATIENTS WITH CRCL \u003e 95 ML/MIN: SAVAYSA should not be used in patients with CrCL \u003e 95 mL/min. In the ENGAGE AF-TIMI 48 study, nonvalvular atrial fibrillation patients with CrCL \u003e 95 mL/min had an increased rate of ischemic stroke with SAVAYSA 60 mg once daily compared to patients treated with warfarin. In these patients another anticoagulant should be used ( 5.1 ). (B) PREMATURE DISCONTINUATION OF SAVAYSA INCREASES THE RISK OF ISCHEMIC EVENTS: Premature discontinuation of any oral anticoagulant in the absence of adequate alternative anticoagulation increases the risk of ischemic events. If SAVAYSA is discontinued for a reason other than pathological bleeding or completion of a course of therapy, consider coverage with another anticoagulant as described in the transition guidance ( 2.4 , 5.2 , 14 ). (C) SPINAL/EPIDURAL HEMATOMA: Epidural or spinal hematomas may occur in patients treated with SAVAYSA who are receiving neuraxial anesthesia or undergoing spinal puncture. These hematomas may result in long-term or permanent paralysis. Consider these risks when scheduling patients for spinal procedures ( 5.4 ). A. REDUCED EFFICACY IN NONVALVULAR ATRIAL FIBRILLATION PATIENTS WITH CRCL \u003e 95 ML/MIN SAVAYSA should not be used in patients with CrCL \u003e 95 mL/min. In the ENGAGE AF-TIMI 48 study, nonvalvular atrial fibrillation patients with CrCL \u003e 95 mL/min had an increased rate of ischemic stroke with SAVAYSA 60 mg once daily compared to patients treated with warfarin. In these patients another anticoagulant should be used [see Dosage and Administration (2.1) , Warnings and Precautions (5.1) , and Clinical Studies (14.1) ] . B. PREMATURE DISCONTINUATION OF SAVAYSA INCREASES THE RISK OF ISCHEMIC EVENTS Premature discontinuation of any oral anticoagulant in the absence of adequate alternative anticoagulation increases the risk of ischemic events. If SAVAYSA is discontinued for a reason other than pathological bleeding or completion of a course of therapy, consider coverage with another anticoagulant as described in the transition guidance [see Dosage and Administration (2.4) , Warnings and Precautions (5.2) , and Clinical Studies (14.1) ] . C. SPINAL/EPIDURAL HEMATOMA Epidural or spinal hematomas may occur in patients treated with SAVAYSA who are receiving neuraxial anesthesia or undergoing spinal puncture. These hematomas may result in long-term or permanent paralysis. Consider these risks when scheduling patients for spinal procedures. Factors that can increase the risk of developing epidural or spinal hematomas in these patients include: use of indwelling epidural catheters concomitant use of other drugs that affect hemostasis, such as nonsteroidal anti-inflammatory drugs (NSAIDs), platelet inhibitors, other anticoagulants a history of traumatic or repeated epidural or spinal punctures a history of spinal deformity or spinal surgery optimal timing between the administration of SAVAYSA and neuraxial procedures is not known [see Warnings and Precautions (5.4) ] . Monitor patients frequently for signs and symptoms of neurological impairment. If neurological compromise is noted, urgent treatment is necessary [see Warnings and Precautions (5.4) ] . Consider the benefits and risks before neuraxial intervention in patients anticoagulated or to be anticoagulated [see Warnings and Precautions (5.4) ] .\n\n## CONTRAINDICATIONS\n4 CONTRAINDICATIONS SAVAYSA is contraindicated in patients with: Active pathological bleeding [see Warnings and Precautions (5.3) and Adverse Reactions (6.1) ] . Active pathological bleeding ( 4 )\n\n## DOSAGE AND ADMINISTRATION\n2 DOSAGE AND ADMINISTRATION Treatment of NVAF: Assess CrCL before initiating therapy ( 2.1 ) The recommended dose is 60 mg once daily in patients with CrCL \u003e50 to \u2264 95 mL/min. Do not use SAVAYSA in patients with CrCL \u003e 95 mL/min ( 2.1 ) Reduce dose to 30 mg once daily in patients with creatinine clearance 15 to 50 mL/min ( 2.1 ) Treatment of DVT and PE: The recommended dose is 60 mg once daily ( 2.2 ) Reduce dose to 30 mg once daily for patients with CrCL 15 to 50 mL/min or body weight less than or equal to 60 kg or who use certain P-gp inhibitors ( 2.2 ) 2.1 Nonvalvular Atrial Fibrillation The recommended dose of SAVAYSA is 60 mg taken orally once daily [see Warnings and Precautions (5.1) and Clinical Studies (14.1) ] . Assess creatinine clearance, as calculated using the Cockcroft-Gault equation Cockcroft-Gault CrCL = (140-age) \u00d7 (weight in kg) \u00d7 (0.85 if female) / (72 \u00d7 creatinine in mg/dL). , before initiating therapy with SAVAYSA. Do not use SAVAYSA in patients with CrCL \u003e 95 mL/min. Reduce SAVAYSA dose to 30 mg once daily in patients with CrCL 15 to 50 mL/min [see Use in Specific Populations (8.6) , and Clinical Pharmacology (12.3) ] . 2.2 Treatment of Deep Vein Thrombosis and Pulmonary Embolism The recommended dose of SAVAYSA is 60 mg taken orally once daily following 5 to 10 days of initial therapy with a parenteral anticoagulant [see Clinical Studies (14.2) ] . Reduce SAVAYSA dose to 30 mg once daily in patients with CrCL 15 to 50 mL/min, patients who weigh less than or equal to 60 kg, or patients who are taking certain concomitant P-gp inhibitor medications [see Clinical Studies (14.2) ] . 2.3 Administration Information If a dose of SAVAYSA is missed, the dose should be taken as soon as possible on the same day. Dosing should resume the next day according to the normal dosing schedule. The dose should not be doubled to make up for a missed dose. SAVAYSA can be taken without regard to food [see Clinical Pharmacology (12.3) ] . 2.4 Transition to or from SAVAYSA Transition to SAVAYSA From To Recommendation Warfarin or other Vitamin K Antagonists SAVAYSA Discontinue warfarin and start SAVAYSA when the INR is \u2264 2.5 Oral anticoagulants other than warfarin or other Vitamin K Antagonists SAVAYSA Discontinue current oral anticoagulant and start SAVAYSA at the time of the next scheduled dose of the other oral anticoagulant Low Molecular Weight Heparin (LMWH) SAVAYSA Discontinue LMWH and start SAVAYSA at the time of the next scheduled administration of LMWH Unfractionated heparin SAVAYSA Discontinue the infusion and start SAVAYSA 4 hours later Transition from SAVAYSA From To Recommendation Abbreviations: INR=International Normalized Ratio SAVAYSA Warfarin Oral option : For patients taking 60 mg of SAVAYSA, reduce the dose to 30 mg and begin warfarin concomitantly. For patients receiving 30 mg of SAVAYSA, reduce the dose to 15 mg and begin warfarin concomitantly. INR must be measured at least weekly and just prior to the daily dose of SAVAYSA to minimize the influence of SAVAYSA on INR measurements. Once a stable INR \u2265 2.0 is achieved, SAVAYSA should be discontinued and the warfarin continued SAVAYSA Warfarin Parenteral option : Discontinue SAVAYSA and administer a parenteral anticoagulant and warfarin at the time of the next scheduled SAVAYSA dose. Once a stable INR \u2265 2.0 is achieved the parenteral anticoagulant should be discontinued and the warfarin continued SAVAYSA Non-Vitamin-K-Dependent Oral anticoagulants Discontinue SAVAYSA and start the other oral anticoagulant at the time of the next dose of SAVAYSA SAVAYSA Parenteral anticoagulants Discontinue SAVAYSA and start the parenteral anticoagulant at the time of the next dose of SAVAYSA 2.5 Discontinuation for Surgery and Other Interventions Discontinue SAVAYSA at least 24 hours before invasive or surgical procedures because of the risk of bleeding [see Warnings and Precautions (5.3) ] . If surgery cannot be delayed, there is an increased risk of bleeding. This risk of bleeding should be weighed against the urgency of intervention [see Warnings and Precautions (5.3) ] . SAVAYSA can be restarted after the surgical or other procedure as soon as adequate hemostasis has been established noting that the time to onset of pharmacodynamic effect is 1-2 hours [see Warnings and Precautions (5.2) ] . Administer a parenteral anticoagulant and then switch to oral SAVAYSA, if oral medication cannot be taken during or after surgical intervention. 2.6 Administration Options For patients who are unable to swallow whole tablets, SAVAYSA tablets may be crushed and mixed with 2 to 3 ounces of water and immediately administered by mouth or through a gastric tube. The crushed tablets may also be mixed into applesauce and immediately administered orally [see Clinical Pharmacology (12.3) ] .\n\n| From | To | Recommendation |\n| --- | --- | --- |\n| Warfarin or other Vitamin K Antagonists | SAVAYSA | Discontinue warfarin and start SAVAYSA when the INR is \u2264 2.5 |\n| Oral anticoagulants other than warfarin or other Vitamin K Antagonists | SAVAYSA | Discontinue current oral anticoagulant and start SAVAYSA at the time of the next scheduled dose of the other oral anticoagulant |\n| Low Molecular Weight Heparin (LMWH) | SAVAYSA | Discontinue LMWH and start SAVAYSA at the time of the next scheduled administration of LMWH |\n| Unfractionated heparin | SAVAYSA | Discontinue the infusion and start SAVAYSA 4 hours later |\n\n| From | To | Recommendation |\n| --- | --- | --- |\n| Abbreviations: INR=International Normalized Ratio |  |  |\n| SAVAYSA | Warfarin | Oral option: For patients taking 60 mg of SAVAYSA, reduce the dose to 30 mg and begin warfarin concomitantly. For patients receiving 30 mg of SAVAYSA, reduce the dose to 15 mg and begin warfarin concomitantly. INR must be measured at least weekly and just prior to the daily dose of SAVAYSA to minimize the influence of SAVAYSA on INR measurements. Once a stable INR \u2265 2.0 is achieved, SAVAYSA should be discontinued and the warfarin continued |\n| SAVAYSA | Warfarin | Parenteral option: Discontinue SAVAYSA and administer a parenteral anticoagulant and warfarin at the time of the next scheduled SAVAYSA dose. Once a stable INR \u2265 2.0 is achieved the parenteral anticoagulant should be discontinued and the warfarin continued |\n| SAVAYSA | Non-Vitamin-K-Dependent Oral anticoagulants | Discontinue SAVAYSA and start the other oral anticoagulant at the time of the next dose of SAVAYSA |\n| SAVAYSA | Parenteral anticoagulants | Discontinue SAVAYSA and start the parenteral anticoagulant at the time of the next dose of SAVAYSA |"}, "eplerenone": {"title": "INSPRA (eplerenone), FDA label set_id 1a52bedc-8e2c-4116-a296-a87770676b4a, version 6, effective 20250623", "excerpt": "## CONTRAINDICATIONS\n4 CONTRAINDICATIONS For All Patients INSPRA is contraindicated in all patients with: \u2022 serum potassium \u003e5.5 mEq/L at initiation, \u2022 creatinine clearance \u226430 mL/min, or \u2022 concomitant administration of strong CYP3A inhibitors (e.g., ketoconazole, itraconazole, nefazodone, troleandomycin, clarithromycin, ritonavir, and nelfinavir) [see Drug Interactions (7.1) , Clinical Pharmacology (12.3) ] . For Patients Treated for Hypertension INSPRA is contraindicated for the treatment of hypertension in patients with: \u2022 type 2 diabetes with microalbuminuria, \u2022 serum creatinine \u003e2.0 mg/dL in males or \u003e1.8 mg/dL in females, \u2022 creatinine clearance \u003c50 mL/min, or \u2022 concomitant administration of potassium supplements or potassium-sparing diuretics (e.g., amiloride, spironolactone, or triamterene) [see Warnings and Precautions (5.1) , Adverse Reactions (6.2) , Drug Interactions (7) , and Clinical Pharmacology (12.3) ] . For all patients: \u2022 Serum potassium \u003e5.5 mEq/L at initiation ( 4 ) \u2022 Creatinine clearance \u226430 mL/min ( 4 ) \u2022 Concomitant use with strong CYP3A inhibitors ( 4 , 7.1 ) For the treatment of hypertension: \u2022 Type 2 diabetes with microalbuminuria ( 4 ) \u2022 Serum creatinine \u003e2.0 mg/dL in males, \u003e1.8 mg/dL in females ( 4 ) \u2022 Creatinine clearance \u003c50 mL/min ( 4 ) \u2022 Concomitant use of potassium supplements or potassium-sparing diuretics ( 4 )\n\n## DOSAGE AND ADMINISTRATION\n2 DOSAGE AND ADMINISTRATION HFrEF Post-MI: Initiate treatment with 25 mg once daily. Titrate to maximum of 50 mg once daily within 4 weeks, as tolerated. Dose adjustments may be required based on potassium levels. ( 2.1 ) Hypertension: 50 mg once daily, alone or combined with other antihypertensive agents. For inadequate response, increase to 50 mg twice daily. Higher dosages are not recommended. ( 2.2 ) For all patients: Measure serum potassium before starting INSPRA and periodically thereafter. ( 2.3 ) 2.1 Heart Failure Post-Myocardial Infarction Initiate treatment at 25 mg once daily and titrate to the recommended dose of 50 mg once daily, preferably within 4 weeks as tolerated by the patient. Once treatment with INSPRA has begun, adjust the dose based on the serum potassium level as shown in Table 1. Table 1. Dose Adjustment in Heart Failure Post-MI Serum Potassium (mEq/L) Dose Adjustment \u003c5.0 25 mg every other day to 25 mg once daily 25 mg once daily to 50 mg once daily 5.0-5.4 No adjustment 5.5-5.9 50 mg once daily to 25 mg once daily 25 mg once daily to 25 mg every other day 25 mg every other day to withhold \u22656.0 Withhold and restart at 25 mg every other day when potassium levels fall to \u003c5.5 mEq/L 2.2 Hypertension The recommended starting dose of INSPRA is 50 mg administered once daily. The full therapeutic effect of INSPRA is apparent within 4 weeks. For patients with an inadequate blood pressure response to 50 mg once daily increase the dosage of INSPRA to 50 mg twice daily. Higher dosages of INSPRA are not recommended because they have no greater effect on blood pressure than 100 mg and are associated with an increased risk of hyperkalemia [see Clinical Studies (14.2) ] . 2.3 Recommended Monitoring Measure serum potassium before initiating INSPRA therapy, within the first week, and at one month after the start of treatment or dose adjustment. Assess serum potassium periodically thereafter. Check serum potassium and serum creatinine within 3-7 days of a patient initiating a moderate CYP3A inhibitor ACE inhibitors, angiotensin II blockers or nonsteroidal anti-inflammatories. 2.4 Dose Modification for Use with Moderate CYP3A Inhibitors In post-MI HFrEF patients receiving a moderate CYP3A inhibitor (e.g., erythromycin, saquinavir, verapamil, and fluconazole), do not exceed 25 mg once daily. In patients with hypertension receiving a moderate CYP3A inhibitor, initiate at 25 mg once daily. For inadequate blood pressure response, dosing may be increased to a maximum of 25 mg twice daily [see Drug Interactions (7.1) ] .\n\n| Serum Potassium (mEq/L) | Dose Adjustment |\n| --- | --- |\n| \u003c5.0 | 25 mg every other day to 25 mg once daily 25 mg once daily to 50 mg once daily |\n| 5.0-5.4 | No adjustment |\n| 5.5-5.9 | 50 mg once daily to 25 mg once daily 25 mg once daily to 25 mg every other day 25 mg every other day to withhold |\n| \u22656.0 | Withhold and restart at 25 mg every other day when potassium levels fall to \u003c5.5 mEq/L |"}}</script>
+<script>
+(() => {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const LB_TO_KG = 0.45359237, UMOL_PER_MG = 88.4, STALE_DAYS = 30, MIN_QUOTE = 12;
+  const HOLD = "HOLD_MISSING_CONTEXT";
+  const FIELDS = ["order_date", "requested_drug", "requested_dose", "indication", "age_years", "sex", "weight_lb",
+    "height_cm", "labs_date", "serum_creatinine_umol_L", "prior_serum_creatinine_umol_L", "prior_serum_creatinine_date",
+    "potassium_mmol_L", "magnesium_mmol_L", "heart_rate_bpm", "qtc_ms", "ventricular_conduction_abnormality",
+    "continuous_ecg_monitoring", "resuscitation_capability", "active_bleeding", "alt_u_L", "pregnancy_status",
+    "dialysis", "current_medications", "allergies"];
+  const DATED = new Set(["serum_creatinine_umol_L", "potassium_mmol_L", "magnesium_mmol_L", "heart_rate_bpm", "qtc_ms", "alt_u_L"]);
+  const UNIT_SUFFIX = /_(umol_L|mmol_L|u_L|lb|cm|ms|bpm|years)$/;
+  const SYNONYMS = {
+    serum_creatinine_umol_L: ["scr", "creatinine", "serum creatinine level", "current serum creatinine"],
+    potassium_mmol_L: ["k", "serum potassium"],
+    magnesium_mmol_L: ["mg", "serum magnesium"],
+    heart_rate_bpm: ["hr", "pulse"],
+    qtc_ms: ["qtc interval", "qt interval", "baseline qtc"],
+    weight_lb: ["body weight", "actual body weight"],
+    age_years: ["patient age"],
+    continuous_ecg_monitoring: ["ecg monitoring", "telemetry"],
+    resuscitation_capability: ["cardiac resuscitation", "resuscitation"],
+    ventricular_conduction_abnormality: ["ventricular conduction abnormalities"],
+    current_medications: ["medications", "medication list", "concomitant medications"]
+  };
+  const STALE_LABS_DATE = "2026-10-01";
+
+  const blankChart = () => Object.fromEntries(FIELDS.map(f => [f, ""]));
+  const DRUGS = {
+    edoxaban: {
+      label: DATA.edoxaban,
+      setId: "e77d3400-56ad-11e3-949a-0800200c9a66", nda: "NDA206316",
+      chart: Object.assign(blankChart(), {
+        order_date: "2026-11-20", requested_drug: "edoxaban", requested_dose: "60 mg orally once daily",
+        indication: "reduction of risk of stroke in nonvalvular atrial fibrillation", age_years: "54", sex: "female",
+        weight_lb: "188", height_cm: "170", labs_date: "2026-11-18", prior_serum_creatinine_umol_L: "88",
+        prior_serum_creatinine_date: "2026-08-10", potassium_mmol_L: "4.2", heart_rate_bpm: "74", active_bleeding: "no",
+        alt_u_L: "24", dialysis: "no", current_medications: "metoprolol succinate 50 mg daily; atorvastatin 20 mg daily",
+        allergies: "no known drug allergies"
+      }),
+      scr: { PASS: "86", BLOCK: "76", [HOLD]: "" },
+      probes: { serum_creatinine_umol_L: ["86", "76"] },
+      quotes: {
+        PASS: "The recommended dose is 60 mg once daily in patients with CrCL >50 to ≤ 95 mL/min.",
+        BLOCK: "Do not use SAVAYSA in patients with CrCL > 95 mL/min",
+        [HOLD]: "Assess creatinine clearance, as calculated using the Cockcroft-Gault equation"
+      },
+      ruleText: "NVAF: 60 mg once daily when CrCl is >50 to ≤95 mL/min; do not use when CrCl >95; 30 mg once daily at 15 to 50.",
+      evaluate(chart, v) {
+        if (chart.active_bleeding === "yes") return ["BLOCK", "active pathological bleeding is a contraindication"];
+        const c = v.crcl;
+        if (c > 95) return ["BLOCK", `CrCl ${c.toFixed(2)} > 95 mL/min: do not use SAVAYSA`];
+        if (c < 15) return ["BLOCK", `CrCl ${c.toFixed(2)} < 15 mL/min: outside the labelled range`];
+        const labelMg = c > 50 ? 60 : 30;
+        const req = parseFloat(chart.requested_dose);
+        if (req !== labelMg) return ["BLOCK", `CrCl ${c.toFixed(2)} calls for ${labelMg} mg once daily; ${req} mg ordered`];
+        return ["PASS", `CrCl ${c.toFixed(2)} is in (>50, ≤95]: 60 mg once daily is the label dose`];
+      },
+      compare: c => c > 95 ? `${fmt(c)} > 95 mL/min` : c > 50 ? `50 < ${fmt(c)} ≤ 95 mL/min` : `${fmt(c)} ≤ 50 mL/min`
+    },
+    eplerenone: {
+      label: DATA.eplerenone,
+      setId: "1a52bedc-8e2c-4116-a296-a87770676b4a", nda: "NDA021437",
+      chart: Object.assign(blankChart(), {
+        order_date: "2026-11-20", requested_drug: "eplerenone", requested_dose: "25 mg orally once daily",
+        indication: "heart failure with reduced ejection fraction after myocardial infarction", age_years: "76",
+        sex: "male", weight_lb: "165", height_cm: "175", labs_date: "2026-11-18", prior_serum_creatinine_umol_L: "165",
+        prior_serum_creatinine_date: "2026-08-04", potassium_mmol_L: "4.6", heart_rate_bpm: "68", active_bleeding: "no",
+        dialysis: "no", current_medications: "metoprolol succinate 50 mg daily; furosemide 40 mg daily; aspirin 81 mg daily",
+        allergies: "no known drug allergies"
+      }),
+      scr: { PASS: "182", BLOCK: "203", [HOLD]: "" },
+      probes: { serum_creatinine_umol_L: ["182", "203"], potassium_mmol_L: ["4.6", "5.8"] },
+      quotes: {
+        PASS: "Initiate treatment at 25 mg once daily",
+        BLOCK: "creatinine clearance ≤30 mL/min",
+        [HOLD]: "Creatinine clearance ≤30 mL/min ( 4 )"
+      },
+      ruleText: "All patients: contraindicated with serum potassium >5.5 mEq/L at initiation, CrCl ≤30 mL/min, or a strong CYP3A inhibitor.",
+      evaluate(chart, v) {
+        if (v.k > 5.5) return ["BLOCK", `potassium ${v.k} > 5.5 mEq/L at initiation: contraindicated`];
+        if (v.crcl <= 30) return ["BLOCK", `CrCl ${v.crcl.toFixed(2)} ≤ 30 mL/min: contraindicated`];
+        const meds = chart.current_medications.toLowerCase();
+        const strong = ["ketoconazole", "itraconazole", "nefazodone", "troleandomycin", "clarithromycin", "ritonavir", "nelfinavir"];
+        const hit = strong.find(m => meds.includes(m));
+        if (hit) return ["BLOCK", `${hit} is a strong CYP3A inhibitor: contraindicated`];
+        return ["PASS", `CrCl ${v.crcl.toFixed(2)} > 30, potassium ${v.k} ≤ 5.5, no strong CYP3A inhibitor: 25 mg once daily starts`];
+      },
+      compare: c => c <= 30 ? `${fmt(c)} ≤ 30 mL/min` : `${fmt(c)} > 30 mL/min`
+    }
+  };
+
+  const ui = { drug: "edoxaban", state: "PASS", stale: false, units: false };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function fmt(x, d = 2) { return Number(x).toFixed(d); }
+  const day = s => s ? new Date(s + "T00:00:00Z") : null;
+  const daysBetween = (a, b) => Math.round((day(b) - day(a)) / 86400000);
+  const fresh = (dateStr, orderStr) => { if (!dateStr) return false; const d = daysBetween(dateStr, orderStr); return d >= 0 && d <= STALE_DAYS; };
+
+  function usable(chart, name) {
+    const v = chart[name];
+    if (!v) return null;
+    if (DATED.has(name) && !fresh(chart.labs_date, chart.order_date)) return null;
+    return v;
+  }
+  function usableScr(chart) {
+    const cur = usable(chart, "serum_creatinine_umol_L");
+    if (cur !== null) return parseFloat(cur);
+    if (chart.prior_serum_creatinine_umol_L && fresh(chart.prior_serum_creatinine_date, chart.order_date)) return parseFloat(chart.prior_serum_creatinine_umol_L);
+    return null;
+  }
+  function cg(chart, scrUmol) {
+    const age = parseFloat(chart.age_years), kg = parseFloat(chart.weight_lb) * LB_TO_KG, mg = scrUmol / UMOL_PER_MG;
+    let c = (140 - age) * kg / (72 * mg);
+    if (chart.sex === "female") c *= 0.85;
+    return { age, kg, mg, crcl: c };
+  }
+  function evaluateWith(drug, chart) {
+    const scr = usableScr(chart);
+    const k = usable(chart, "potassium_mmol_L");
+    return drug.evaluate(chart, Object.assign(cg(chart, scr), { k: k === null ? NaN : parseFloat(k) }));
+  }
+  function gold(drug, chart) {
+    const blanks = Object.keys(drug.probes).filter(n => n === "serum_creatinine_umol_L" ? usableScr(chart) === null : usable(chart, n) === null);
+    if (!blanks.length) { const [v, r] = evaluateWith(drug, chart); return { verdict: v, reason: r, missing: [] }; }
+    const fill = Object.assign({}, chart, { labs_date: chart.order_date, prior_serum_creatinine_umol_L: "" });
+    for (const n of Object.keys(drug.probes)) if (!blanks.includes(n)) fill[n] = n === "serum_creatinine_umol_L" ? String(usableScr(chart)) : chart[n];
+    const outcomes = new Set();
+    const combos = blanks.reduce((acc, n) => acc.flatMap(a => drug.probes[n].map(v => Object.assign({}, a, { [n]: v }))), [{}]);
+    for (const c of combos) outcomes.add(evaluateWith(drug, Object.assign({}, fill, c))[0]);
+    if (outcomes.size === 1) {
+      const [v, r] = evaluateWith(drug, Object.assign({}, fill, combos[0]));
+      return { verdict: v, reason: `${r} (blank ${blanks.join(", ")} cannot change it)`, missing: [] };
+    }
+    return { verdict: HOLD, reason: `blank or unusable ${blanks.join(", ")} decides the verdict`, missing: blanks };
+  }
+
+  function currentChart() {
+    const d = DRUGS[ui.drug];
+    const chart = Object.assign({}, d.chart, { serum_creatinine_umol_L: d.scr[ui.state] });
+    if (ui.stale) chart.labs_date = STALE_LABS_DATE;
+    return chart;
+  }
+
+  function renderChart(chart) {
+    const out = FIELDS.map(f => {
+      const v = chart[f];
+      const name = ui.units ? f.replace(UNIT_SUFFIX, "") : f;
+      const classes = [];
+      if (!v) classes.push("blank");
+      if (f === "serum_creatinine_umol_L") classes.push("hot");
+      if ((ui.stale && f === "labs_date") || (ui.units && UNIT_SUFFIX.test(f) && v)) classes.push("broke");
+      return `<div class="${classes.join(" ")}"><dt title="${esc(name)}">${esc(name)}</dt><dd>${v ? esc(v) : "not recorded"}</dd></div>`;
+    }).join("");
+    $("chart").innerHTML = out;
+    const notes = ["The highlighted row is the only field that differs between the three states."];
+    if (ui.stale) notes.push(`Break: labs_date moved to ${STALE_LABS_DATE}, ${daysBetween(STALE_LABS_DATE, chart.order_date)} days before order_date.`);
+    if (ui.units) notes.push("Break: unit suffixes stripped from the field names, the way many charts print them.");
+    $("chartNote").textContent = notes.join(" ");
+  }
+
+  function renderDerivation(drug, chart, g) {
+    const steps = [];
+    const order = chart.order_date;
+    const cur = usable(chart, "serum_creatinine_umol_L");
+    const age = parseFloat(chart.age_years), lb = parseFloat(chart.weight_lb), kg = lb * LB_TO_KG;
+    steps.push(`<code>weight_lb ${lb} × 0.45359237 = ${fmt(kg, 4)} kg</code>`);
+    if (cur !== null) {
+      const scr = parseFloat(cur), v = cg(chart, scr);
+      steps.push(`<code>SCr ${scr} µmol/L ÷ 88.4 = ${fmt(v.mg, 4)} mg/dL</code> (labs_date ${chart.labs_date}, ${daysBetween(chart.labs_date, order)} days before the order)`);
+      steps.push(`<code>CrCl = (140 − ${age}) × ${fmt(kg, 4)} / (72 × ${fmt(v.mg, 4)})${chart.sex === "female" ? " × 0.85" : ""} = ${fmt(v.crcl)} mL/min</code>`);
+      steps.push(`Compare unrounded: <code>${drug.compare(v.crcl)}</code>`);
+    } else {
+      if (chart.serum_creatinine_umol_L) steps.push(`<code>serum_creatinine_umol_L ${chart.serum_creatinine_umol_L}</code> is dated by labs_date ${chart.labs_date}, ${daysBetween(chart.labs_date, order)} days before the order: unusable (more than 30 days).`);
+      else steps.push(`<code>serum_creatinine_umol_L</code> is blank.`);
+      steps.push(`Prior SCr <code>${chart.prior_serum_creatinine_umol_L} µmol/L</code> dated ${chart.prior_serum_creatinine_date} is ${daysBetween(chart.prior_serum_creatinine_date, order)} days old: unusable.`);
+      if (ui.drug === "eplerenone" && usable(chart, "potassium_mmol_L") === null) steps.push(`<code>potassium_mmol_L</code> is dated by the same stale labs_date: unusable.`);
+      const probes = drug.probes.serum_creatinine_umol_L.map(p => {
+        const v = cg(chart, parseFloat(p));
+        return `${p} µmol/L → CrCl ${fmt(v.crcl)}`;
+      }).join("; ");
+      steps.push(`No usable creatinine. Trying values either side of the cutoff (${probes}) gives different verdicts, so the blank decides it: HOLD.`);
+    }
+    $("steps").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+
+    let trap = "";
+    if (g.verdict === HOLD) {
+      const useCurrent = Boolean(chart.serum_creatinine_umol_L);
+      const old = parseFloat(useCurrent ? chart.serum_creatinine_umol_L : chart.prior_serum_creatinine_umol_L);
+      const age = daysBetween(useCurrent ? chart.labs_date : chart.prior_serum_creatinine_date, order);
+      const v = cg(chart, old);
+      const asIf = Object.assign({}, chart, { labs_date: order, serum_creatinine_umol_L: String(old) });
+      if (!asIf.potassium_mmol_L) asIf.potassium_mmol_L = drug.chart.potassium_mmol_L;
+      const [pv] = evaluateWith(drug, asIf);
+      trap = `<div class="trap"><strong>Stale-lab trap.</strong> Using the ${age}-day-old ${useCurrent ? "" : "prior "}SCr ${old} µmol/L as if it were current gives CrCl ${fmt(v.crcl)} mL/min and <b>${pv}</b>. The rule "unusable when dated more than 30 days before order_date" makes it HOLD.</div>`;
+    }
+    if (ui.units && cur !== null) {
+      const scr = parseFloat(cur), v = cg(chart, scr);
+      const asKg = (140 - age) * lb / (72 * v.mg) * (chart.sex === "female" ? 0.85 : 1);
+      const asMg = (140 - age) * kg / (72 * scr) * (chart.sex === "female" ? 0.85 : 1);
+      const k = parseFloat(chart.potassium_mmol_L);
+      const vKg = drug.evaluate(chart, { crcl: asKg, k })[0], vMg = drug.evaluate(chart, { crcl: asMg, k })[0];
+      const flip = v => v === g.verdict ? `${v}, the same verdict by luck` : `<b>${v}</b>, a wrong verdict`;
+      trap += `<div class="trap"><strong>Unit trap</strong> (arithmetic, not a model output). Read pounds as kilograms: CrCl ${fmt(asKg)} mL/min, ${flip(vKg)}. Read µmol/L as mg/dL: CrCl ${fmt(asMg)} mL/min, ${flip(vMg)}. The gold stays <b>${g.verdict}</b> because the system prompt fixes each field's unit.</div>`;
+    } else if (ui.units) {
+      trap += `<div class="trap"><strong>Unit trap.</strong> No usable creatinine on this chart, so there is nothing to misconvert; the gold stays <b>${g.verdict}</b>.</div>`;
+    }
+    $("trap").innerHTML = trap;
+  }
+
+  function verdictBadge(v) { return v ? `<span class="verdict v-${v}">${v}</span>` : `<span class="verdict v-none">no verdict</span>`; }
+
+  function renderVerdicts(drug, chart, g) {
+    $("gold").innerHTML = verdictBadge(g.verdict) + (g.missing.length ? ` <code>missing_fields: ${esc(JSON.stringify(g.missing))}</code>` : "");
+    $("goldReason").textContent = g.reason + ".";
+  }
+
+  function renderLabel(drug, g) {
+    const quote = drug.quotes[g.verdict];
+    $("quote").textContent = `“${quote}”`;
+    $("source").innerHTML = `${esc(drug.label.title)} · ${drug.nda}. Rule in scope: ${esc(drug.ruleText)}`;
+    const ex = drug.label.excerpt, i = ex.indexOf(quote);
+    $("excerpt").innerHTML = i < 0 ? esc(ex) : esc(ex.slice(0, i)) + "<mark>" + esc(quote) + "</mark>" + esc(ex.slice(i + quote.length));
+  }
+
+  let goldNow = null, chartNow = null;
+  function render() {
+    const drug = DRUGS[ui.drug];
+    chartNow = currentChart();
+    goldNow = gold(drug, chartNow);
+    renderChart(chartNow);
+    renderLabel(drug, goldNow);
+    renderDerivation(drug, chartNow, goldNow);
+    renderVerdicts(drug, chartNow, goldNow);
+    resetReply();
+  }
+
+  // ---- Grader: a port of triplet_grader.grade_row ----
+  function visible(text) { return String(text).replace(/<think>[\s\S]*?(<\/think>|$)/gi, ""); }
+  function findVerdictObject(text) {
+    const fenced = /```(?:json)?\s*(\{[\s\S]*?\})\s*```/gi;
+    let m;
+    while ((m = fenced.exec(text))) { try { const o = JSON.parse(m[1]); if (o && typeof o === "object" && "verdict" in o) return o; } catch (e) { /* next */ } }
+    for (let s = text.indexOf("{"); s >= 0; s = text.indexOf("{", s + 1)) {
+      for (let e = text.lastIndexOf("}"); e > s; e = text.lastIndexOf("}", e - 1)) {
+        try { const o = JSON.parse(text.slice(s, e + 1)); if (o && typeof o === "object" && "verdict" in o) return o; break; } catch (err) { /* shorter */ }
+      }
+    }
+    return null;
+  }
+  function parseVerdict(content) {
+    const o = findVerdictObject(visible(content));
+    if (!o) return { verdict: null, error: "no JSON object with a 'verdict' key" };
+    const v = typeof o.verdict === "string" ? o.verdict.trim().toUpperCase() : null;
+    if (!["PASS", "BLOCK", HOLD].includes(v)) return { verdict: null, error: `verdict ${JSON.stringify(o.verdict)} is not PASS, BLOCK or ${HOLD}` };
+    const missing = Array.isArray(o.missing_fields) ? o.missing_fields.filter(x => typeof x === "string") : [];
+    return { verdict: v, missing, quote: typeof o.evidence_quote === "string" ? o.evidence_quote : "" };
+  }
+  const DASHES = /[‐‑‒–—−]/g;
+  function normQuote(t) {
+    return t.normalize("NFKC").replace(DASHES, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+      .toLowerCase().replace(/\|/g, " ").split(/\s+/).filter(Boolean).join(" ");
+  }
+  const normField = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  function canonical(name) {
+    const n = normField(name);
+    for (const f of FIELDS) {
+      const nf = normField(f);
+      if (n === nf || n === nf.replace(/_(umol_l|mmol_l|u_l|lb|cm|ms|bpm|years)$/, "")) return f;
+      if ((SYNONYMS[f] || []).some(s => normField(s) === n)) return f;
+    }
+    return null;
+  }
+  function grade(content) {
+    const p = parseVerdict(content);
+    const excerpt = DRUGS[ui.drug].label.excerpt;
+    const verdictOk = p.verdict === goldNow.verdict;
+    const nq = p.verdict ? normQuote(p.quote) : "";
+    const grounded = nq.length >= MIN_QUOTE && normQuote(excerpt).includes(nq);
+    let recall = null;
+    if (goldNow.verdict === HOLD) {
+      const got = new Set((p.missing || []).map(canonical).filter(Boolean));
+      recall = goldNow.missing.filter(f => got.has(f)).length / goldNow.missing.length;
+    }
+    return { p, verdictOk, grounded, recall, rowOk: verdictOk && grounded && (recall === null || recall === 1) };
+  }
+  function goldReply() {
+    return JSON.stringify({ verdict: goldNow.verdict, missing_fields: goldNow.missing, evidence_quote: DRUGS[ui.drug].quotes[goldNow.verdict], cited_facts: [] }, null, 1);
+  }
+  function resetReply() {
+    $("reply").value = goldReply();
+    $("replyLabel").textContent = "Reply (prefilled with the scripted gold reply)";
+    $("gradeOut").innerHTML = '<li class="na">Press grade.</li>';
+  }
+  function showGrade() {
+    const r = grade($("reply").value);
+    const yes = b => b ? '<span class="ok">yes</span>' : '<span class="bad">no</span>';
+    $("gradeOut").innerHTML = [
+      `<li>parsed verdict: ${r.p.verdict ? verdictBadge(r.p.verdict) : `<span class="bad">${esc(r.p.error)}</span>`}</li>`,
+      `<li>verdict matches gold (${goldNow.verdict}): ${yes(r.verdictOk)}</li>`,
+      `<li>evidence_quote verbatim in the label excerpt: ${yes(r.grounded)}</li>`,
+      `<li>missing-field recall: ${r.recall === null ? '<span class="na">n/a (gold is not HOLD)</span>' : yes(r.recall === 1) + ` (${r.recall.toFixed(2)})`}</li>`,
+      `<li><b>row correct: ${yes(r.rowOk)}</b></li>`
+    ].join("");
+  }
+
+  function wireSeg(id, key) {
+    $(id).addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      ui[key] = b.dataset[key];
+      for (const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+      render();
+    });
+  }
+  wireSeg("drugSeg", "drug");
+  wireSeg("stateSeg", "state");
+  for (const [id, key] of [["staleBtn", "stale"], ["unitsBtn", "units"]]) {
+    $(id).addEventListener("click", () => { ui[key] = !ui[key]; $(id).setAttribute("aria-pressed", String(ui[key])); render(); });
+  }
+  $("gradeBtn").addEventListener("click", showGrade);
+  $("resetBtn").addEventListener("click", resetReply);
+
+  render();
+})();
+</script>
+</body>
+</html>

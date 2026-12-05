@@ -114,3 +114,23 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+# Training JSONL exceeds the 10 MB App copy limit; generated deterministically by competition/build_dataset.py
+competition/data/train_triplets.jsonl
+competition/data/offline_grpo_*.jsonl
+competition/data/sft_r7.jsonl
+competition/data/dpo_r8.jsonl
+competition/data/dpo_r9.jsonl
+competition/data/dpo_r10.jsonl
+competition/data/dpo_r11.jsonl
+competition/results/rollouts*.jsonl
+competition/results/wc_scored*.jsonl
+# ...except the verified (< 10 MB) training rows and their line-aligned Step 5 meta sidecars
+!competition/data/offline_grpo_r4.jsonl
+!competition/data/offline_grpo_*.meta.jsonl
+!competition/data/sft_r7.meta.jsonl
+!competition/data/dpo_r8.meta.jsonl
+!competition/data/dpo_r9.meta.jsonl
+!competition/data/dpo_r10.meta.jsonl
+!competition/data/dpo_r11.meta.jsonl
+!competition/data/dpo_r12.jsonl
+!competition/data/dpo_r12.meta.jsonl
